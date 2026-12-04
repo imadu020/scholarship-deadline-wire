@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://scholarship-deadline-wire.pages.dev/sitemap.xml

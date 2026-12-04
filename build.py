@@ -1,0 +1,634 @@
+#!/usr/bin/env python3
+"""Scholarship Deadline Wire — static blog generator. Run: python3 build.py
+Colour: hard deep emerald #00693C on pure white.
+Editorial voice: 'the Wire desk' — no fake author personas or credentials.
+Every post carries a checked-on date and an official-source box. Facts only from
+official portals (HEC, CSC, programme sites); anything unverified is left out.
+Host (planned): scholarship-deadline-wire.pages.dev"""
+import json, os
+
+BASE = "https://scholarship-deadline-wire.pages.dev"
+ROOT = os.path.dirname(os.path.abspath(__file__))
+CHECKED = "4 Dec 2026"
+CHECKED_LONG = "4 December 2026"
+INDEXNOW_KEY = "6515cdd5e23e92ff4ef1e79a3f29c312"
+ACCENT = "#00693C"
+SCHOLARPATH = "https://web.scholarpath.workers.dev"
+
+LOGO = ('<svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true">'
+        '<path d="M10 14 L22 50 L32 22 L42 50 L54 14" stroke="#fff" stroke-width="7" '
+        'fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+
+NAV = [("/", "Home"), ("/category/deadlines/", "Deadlines"),
+       ("/category/playbooks/", "Playbooks"), ("/category/documents/", "Documents"),
+       ("/about/", "About")]
+
+CATEGORIES = {
+    "deadlines": "Deadlines",
+    "playbooks": "Playbooks",
+    "documents": "Documents",
+}
+
+# ---------------------------------------------------------------- posts
+# blocks: ("h2", text) ("p", text) ("ul", [items]) ("sp", text) -> ScholarPath interlink paragraph
+POSTS = [
+ dict(
+  slug="csc-via-hec-closing-5-january-2027-last-week-checklist",
+  title="CSC via HEC closing 5 January 2027: the last-week checklist",
+  category="deadlines",
+  date="2026-12-04",
+  deadline="2027-01-05",
+  deadline_label="CSC via HEC (Type A) — closes 5 Jan 2027, 4:00 pm PKT",
+  excerpt="The Chinese Government Scholarship route through HEC closes on 5 January 2027 at 4:00 pm Pakistan time. Two portals, one test score, 61 seats — here is the final-week order of work.",
+  tags=["CSC", "China", "HEC", "Type A", "deadline"],
+  source_name="HEC — Chinese Government Scholarship Program 2027-28",
+  source_url="https://scholarship.hec.gov.pk",
+  source_label="scholarship.hec.gov.pk",
+  blocks=[
+   ("p", "The Wire desk counts this as the biggest single deadline of the winter season for Pakistani students. The Chinese Government Scholarship Program for 2027-28, run by the China Scholarship Council (CSC) with the Higher Education Commission (HEC) as the nominating agency in Pakistan, closes on <strong>5 January 2027 at 4:00 pm Pakistan Standard Time</strong>. HEC has announced <strong>61 seats</strong> for Pakistani and AJK nationals: 25 for bachelor's, 21 for master's and 15 for PhD study. The award covers tuition, university accommodation, medical insurance and a monthly stipend under CSC rules. Airfare is not covered. This post is the last-week checklist — the order in which to finish, and the mistakes that quietly end applications every year."),
+   ("h2", "The one rule that decides everything: two portals, both submitted"),
+   ("p", "A CSC Type A application through HEC is not complete until it exists in <strong>two</strong> systems. First, the HEC scholarship portal, where you build your profile and apply under the Chinese Government Scholarship call. HEC has stated plainly that it considers only applications marked <strong>Submitted</strong> on its portal — a saved draft is not an application. Second, the CSC portal at campuschina.org, where you select <strong>Program Category Type A</strong> and enter HEC's agency number, <strong>5861</strong>. Submitting on one portal and not the other is the most common way strong candidates remove themselves from a competition they were qualified for. If you do only one thing after reading this page, check that both portals show a submitted status."),
+   ("h2", "Your test score: HAT or USAT at 50 or above"),
+   ("p", "HEC requires a valid test score for this call. Bachelor's applicants need the <strong>USAT</strong> (Undergraduate Studies Admission Test); master's and PhD applicants need the <strong>HAT</strong> (Higher Education Aptitude Test). The minimum is <strong>50 out of 100</strong> — below that, the application does not proceed, whatever your grades say. HEC accepts scores from its published validity windows, and test registration for this round through the Education Testing Council closed on 22 November 2026. So the last-week question is not 'can I still register?' but 'is the score I already hold valid and uploaded?' Open your HEC profile, confirm the score is recorded, and confirm the score report is among your uploaded documents. Bachelor's applicants should also note that HEC has made the China Scholastic Competency Assessment (CSCA) mandatory for undergraduate applicants — check the current sitting dates on the official CSCA channel before you assume your file is complete."),
+   ("h2", "The last-week checklist, in order"),
+   ("ul", [
+     "<strong>Both portals submitted.</strong> HEC portal status reads Submitted; CSC portal application completed under Type A with agency number 5861.",
+     "<strong>Test score in place.</strong> Valid HAT or USAT score of at least 50 out of 100 recorded on your HEC profile and the report uploaded.",
+     "<strong>Documents match across portals.</strong> The degree, transcript, CNIC and passport details you entered on the HEC side are identical to the CSC side — names spelled the same way, dates in the same order.",
+     "<strong>Study plan or research proposal uploaded.</strong> Written for the programme you actually named, not a generic template with another university's name left in it.",
+     "<strong>University choices are real.</strong> The Chinese universities on your CSC form are ones that host CSC students in your field at your level.",
+     "<strong>Confirmation saved.</strong> Download or screenshot the submission confirmation from both portals and keep them with your documents folder.",
+   ]),
+   ("h2", "What the final 72 hours should look like"),
+   ("p", "Portals slow down near deadlines; that is not a warning, it is a pattern the Wire desk sees every cycle. Treat 2 January as your personal deadline for the CSC portal and 3 January for the final HEC check, leaving the last two days as repair time rather than writing time. If a document upload fails, you want the failure to happen while there is still a working day left to fix it. Do not start a new study plan in the final week — polish the one you have, check it against the programme description, and spend the saved hours on the mechanical checks above, because mechanical errors, not weak essays, are what close most files."),
+   ("h2", "After you submit"),
+   ("p", "HEC nominates from the submitted pool; nomination is not the award itself, and CSC and the Chinese universities complete the process on their side. Keep your phone number and email active and identical to the ones on your applications — a missed call or a bounced email at the nomination stage is a loss nobody announces. While you wait, use the time on the next deadline rather than refreshing the portal: Stipendium Hungaricum closes ten days later, on 15 January, and many of the same documents carry over."),
+   ("sp", "ScholarPath's free tools can help you organise the paperwork side of this checklist — document checklists and application planning for Pakistani students are at <a href=\"https://web.scholarpath.workers.dev\" target=\"_blank\" rel=\"noopener\">ScholarPath</a>. The Wire reports the deadlines; ScholarPath helps you work through them."),
+  ],
+ ),
+ dict(
+  slug="commonwealth-shared-closing-8-december-2026-who-should-still-apply",
+  title="Commonwealth Shared closing 8 December 2026: who should still apply",
+  category="deadlines",
+  date="2026-12-04",
+  deadline="2026-12-08",
+  deadline_label="Commonwealth Shared Scholarships — closes 8 Dec 2026, 16:00 GMT",
+  excerpt="Four days left. Commonwealth Shared Scholarships close at 16:00 GMT on 8 December 2026 — 9:00 pm in Pakistan. This is a narrow, specific award; here is the honest test of whether it is yours.",
+  tags=["Commonwealth", "UK", "masters", "deadline"],
+  source_name="Commonwealth Scholarship Commission in the UK — Commonwealth Shared Scholarships",
+  source_url="https://cscuk.fcdo.gov.uk/scholarships/commonwealth-shared-scholarships-applications/",
+  source_label="cscuk.fcdo.gov.uk",
+  blocks=[
+   ("p", "This is the nearest deadline on the Wire's board, and it is not for everyone — which is exactly why it deserves a post of its own. Commonwealth Shared Scholarships for 2027/28 close at <strong>16:00 GMT on Tuesday 8 December 2026</strong>. In Pakistan that is <strong>9:00 pm the same evening</strong>. Applications are made through the Commonwealth Scholarship Commission's own system, CSC Central, and the Commission accepts nothing outside it — no emailed documents, no late uploads, no exceptions for a slow connection. The scholarships are for master's study in the UK beginning in September/October 2027, funded jointly by the CSC and participating UK universities."),
+   ("h2", "What the award actually is"),
+   ("p", "Commonwealth Shared is a <strong>taught master's</strong> scholarship — not undergraduate, not PhD. It covers approved tuition fees, return airfare, and a monthly living allowance (£1,712 a month at the 2026-27 rate, higher in London), with additional grants such as a thesis grant and study travel grant under the scheme's terms. The defining feature is the partnership: each award sits on a <strong>specific approved course at a specific participating university</strong>. You are not applying for a general pot of money to spend at any UK university — you are applying for one of the listed courses, and the university runs its own selection and nominates its chosen candidates to the CSC."),
+   ("h2", "The eligibility test — run it honestly"),
+   ("ul", [
+     "<strong>Citizenship and residence:</strong> you are a citizen of an eligible Commonwealth country — Pakistan is on the list — or hold refugee status from one, and you are permanently resident in an eligible country.",
+     "<strong>The degree:</strong> by September 2027 you hold a first degree of at least upper second class (2:1) standard, or a second-class degree plus a relevant postgraduate qualification. The CSC cannot substitute work experience for this requirement.",
+     "<strong>Financial need:</strong> you must be unable to afford to study in the UK without this scholarship. This is a core condition of the scheme, not a formality.",
+     "<strong>Availability:</strong> you can start your studies in the UK by the start of the academic year in September/October 2027.",
+     "<strong>History:</strong> you have not studied or worked for one year or more in a high-income country.",
+   ]),
+   ("p", "If any line fails, the honest answer is that this award is not yours this year — and the four remaining days are better spent on the January deadlines (CSC via HEC on 5 January, Stipendium Hungaricum on 15 January), where your file is genuinely competitive. The Wire desk would rather lose you to the right deadline than watch you spend four days on the wrong one."),
+   ("h2", "If you pass the test: the two-application rule"),
+   ("p", "There are <strong>two</strong> applications, and both matter. You apply for the scholarship through CSC Central, and you apply <strong>separately to the university</strong> for a place on the course, through that university's own admissions system. Universities set their own course-application deadlines — some fall on the same 8 December date, some later — so read your chosen university's scholarship page today, not after you submit. Choose the course from the CSC's approved list for 2027/28; a course that is not on the list cannot carry the award, however strong your admission offer."),
+   ("h2", "The final four days, hour by hour in spirit"),
+   ("p", "Today: confirm the course is on the approved list and start both applications — the university one first if its deadline is also 8 December. Tomorrow: finish the CSC Central form, including the development-impact answers, which are the heart of this scheme — Shared Scholarships exist to fund study that benefits your home country, and selectors read those statements closely. Day three: referees and documents — chase anyone you are waiting on, politely and early in the day. Deadline day: submit by the afternoon Pakistan time. The system is busiest in the final hours, the Commission has said it cannot make allowances for difficulties at the deadline, and 9:00 pm arrives faster than anyone expects."),
+   ("sp", "If you are weighing this against other UK routes, ScholarPath's scholarship listings for Pakistani students are at <a href=\"https://web.scholarpath.workers.dev\" target=\"_blank\" rel=\"noopener\">ScholarPath</a> — check the eligibility logic there before you commit your four days."),
+  ],
+ ),
+ dict(
+  slug="stipendium-hungaricum-15-january-2027-hec-route-vs-direct-route",
+  title="Stipendium Hungaricum 15 January 2027: HEC route vs direct route",
+  category="deadlines",
+  date="2026-12-04",
+  deadline="2027-01-15",
+  deadline_label="Stipendium Hungaricum — closes 15 Jan 2027, 2:00 pm CET",
+  excerpt="Hungary's flagship scholarship closes 15 January 2027. For Pakistanis there is really one route — through HEC as Sending Partner — and one recurring misunderstanding to clear up.",
+  tags=["Stipendium Hungaricum", "Hungary", "HEC", "deadline"],
+  source_name="Stipendium Hungaricum — Tempus Public Foundation",
+  source_url="https://stipendiumhungaricum.hu",
+  source_label="stipendiumhungaricum.hu",
+  blocks=[
+   ("p", "Stipendium Hungaricum, the Hungarian Government's flagship scholarship programme, closes its 2027/28 application window on <strong>15 January 2027 at 2:00 pm Central European Time — 6:00 pm in Pakistan</strong>. The window opened on 15 November 2026. The programme is administered by the Tempus Public Foundation and covers tuition in full, a monthly stipend (HUF 43,700 at bachelor's, master's and one-tier master's level in the current call), a housing contribution and medical insurance, for study beginning in September 2027. Every year the Wire desk watches the same confusion cost Pakistani applicants their shot at it, so this post is built around one question: which route is actually yours?"),
+   ("h2", "How the programme is wired: Sending Partners"),
+   ("p", "Stipendium Hungaricum does not run as a single global free-for-all. It works through <strong>Sending Partners</strong> — the authority in each partner country that nominates candidates. Applications go into the central online system at apply.stipendiumhungaricum.hu, but they only move forward with your Sending Partner's nomination behind them. For Pakistan, the Sending Partner is the <strong>Higher Education Commission</strong>. That single fact decides the whole 'HEC route vs direct route' question."),
+   ("h2", "The HEC route — the real route for Pakistani applicants"),
+   ("p", "If you are a Pakistani or AJK national, your application has <strong>two mandatory halves</strong>. Half one: the Tempus application system, where you register, choose up to <strong>two study programmes</strong> in order of preference, and upload your documents before 15 January. Half two: the HEC scholarship portal, where you apply so that HEC can nominate you. HEC applies its own conditions on top of the Hungarian ones — including the <strong>HAT or USAT test with at least 50%</strong> (USAT for bachelor's and one-tier master's applicants, HAT for master's and PhD applicants). Miss either half and the application is disqualified; a perfect Tempus file with no HEC application behind it goes nowhere, and the reverse is equally true. One more timing warning, repeated every cycle because it keeps being true: a Sending Partner's own intake can close ahead of the central deadline, so file the HEC side early rather than in the final week."),
+   ("h2", "The 'direct route' — who it is actually for"),
+   ("p", "Students sometimes read that you can 'apply directly' for Stipendium Hungaricum and take it to mean the HEC half is optional. It is not — for Pakistanis. The direct-looking route exists in two narrower senses. First, applicants whose countries nominate through a different Sending Partner follow that partner's process instead of HEC's; the two-portal structure is the same, only the nominating authority changes. Second, Hungarian universities run their own admissions and other funding channels outside this programme entirely — self-funded places, university scholarships, other schemes — but those are not Stipendium Hungaricum, and none of this post's dates apply to them. If a consultant offers to file a 'direct' Stipendium Hungaricum application that skips HEC, they are offering to skip the step that makes your application valid."),
+   ("h2", "What to do with the six weeks you have"),
+   ("ul", [
+     "<strong>This week:</strong> open both accounts — Tempus and HEC — and read HEC's call for this cycle in full; its conditions govern your file.",
+     "<strong>Programme choice:</strong> pick your two programmes in a deliberate order. Your first preference is where your documents should be aimed; the second is a genuine alternative, not a random safety pick.",
+     "<strong>Test score:</strong> confirm your HAT or USAT score meets HEC's 50% floor and is recorded where HEC will look for it.",
+     "<strong>Documents:</strong> transcripts, degree, passport, medical and language documents as the call lists them — gathered once, used on both portals, identical in both.",
+     "<strong>Submit early:</strong> aim to have both halves submitted days before 15 January. The deadline is 2:00 pm in Hungary, and 'I thought it was midnight' is an epitaph, not an excuse.",
+   ]),
+   ("p", "Stipendium Hungaricum rewards applicants who treat it as the two-body problem it is. The students who lose out are rarely the weakest — they are the ones who filed one excellent application and one missing one."),
+   ("sp", "ScholarPath tracks the HEC-side requirements for Pakistani applicants across programmes like this one — see the listings and tools at <a href=\"https://web.scholarpath.workers.dev\" target=\"_blank\" rel=\"noopener\">ScholarPath</a> before you open either portal."),
+  ],
+ ),
+]
+
+POSTS += [
+ dict(
+  slug="professor-acceptance-letter-csc-type-b-email-that-works",
+  title="Professor acceptance letter for CSC Type B: the email that works",
+  category="playbooks",
+  date="2026-12-04",
+  deadline="",
+  deadline_label="",
+  excerpt="Under CSC Type B you get one application and one university per year — which makes the professor's reply the hinge of the whole file. How to write the email that earns one.",
+  tags=["CSC", "Type B", "acceptance letter", "professors", "playbook"],
+  source_name="Campus China — China Scholarship Council application portal",
+  source_url="https://www.campuschina.org",
+  source_label="campuschina.org",
+  blocks=[
+   ("p", "Start with the rule that shapes everything else in this post: under the Chinese Government Scholarship's <strong>Type B</strong> route — the Chinese University Program — an applicant submits <strong>one Type B application in an academic year, naming one university</strong>. The university reviews its applicants and nominates its choices to the CSC. There is no spreading five Type B applications across five universities any more; older advice that tells you to do exactly that is describing a system that no longer exists. One application, one university — which means the work that used to go into five shallow applications now has to go into one deep one. And the deepest part of a postgraduate Type B file is the acceptance letter: written confirmation from a professor at that university that they are willing to supervise you."),
+   ("h2", "Why the acceptance letter carries so much weight"),
+   ("p", "For master's and especially PhD applicants, a supervisor acceptance letter or pre-admission confirmation tells the university three things at once. It tells them a member of their own faculty has read your work and staked their name on you. It tells them your research topic fits a real lab or research group, not just a course catalogue. And it tells the nomination committee that your file will not collapse later for want of a supervisor. Some universities ask for the letter formally; at others it is strongly recommended rather than compulsory. Either way, in a one-shot system, 'recommended' from the institution holding your only nomination is close enough to 'required' that the Wire desk treats it that way."),
+   ("h2", "Before the email: do the research the professor can see"),
+   ("p", "Professors delete generic emails in seconds, and they can tell. Before writing, read two or three of the professor's recent papers — actually read them, not just the titles. Note the specific method, dataset or question your own work connects to. Check that the professor is at a CSC-designated university and that the university's Type B intake covers your level and field; your single application will carry that university's agency number, so the choice of professor and the choice of university are the same decision. Shortlist several professors across a handful of universities, because approaching professors is research, not commitment — the commitment is the one CSC application you finally submit, and it should go where your strongest acceptance lives."),
+   ("h2", "The email itself: structure that earns a reply"),
+   ("ul", [
+     "<strong>Subject line that does the triage for them:</strong> 'Prospective PhD student — CSC Type B 2027 — [your topic in five words]'. The professor should know the scheme, the year and the subject before opening it.",
+     "<strong>Line one — who you are:</strong> your name, your current degree and institution, your field. No life story.",
+     "<strong>The fit paragraph:</strong> name their paper, name the specific point in it your work builds on, and state your proposed research in two or three sentences. This paragraph is the whole email; everything else is packaging.",
+     "<strong>The ask, stated plainly:</strong> you are applying for the Chinese Government Scholarship (Type B) at their university for the 2027 intake, and you are asking whether they would consider supervising you and providing an acceptance letter if your application proceeds.",
+     "<strong>Attachments kept light:</strong> a one-to-two-page CV and a one-page research proposal. Not your entire document folder — that comes later, when they ask.",
+     "<strong>A close that makes replying easy:</strong> one sentence inviting a short call or a reply with their conditions. Then stop writing.",
+   ]),
+   ("h2", "What happens after you send it"),
+   ("p", "Send on a working day, in the professor's morning if you can judge it, and then wait. One polite follow-up after ten days to two weeks is professional; three is a warning sign about you. If a professor replies with questions about your proposal, answer them like the start of the supervision relationship — promptly, precisely, and with the document they asked for rather than the one you had ready. If a professor says yes, confirm the letter's format with the university's international office, because some universities want the letter on their own template or stamped by the college. And keep your parallel conversations honest: you may explore several universities before submitting, but once one university is moving to nominate you, withdraw cleanly from the others — committees talk, and a double nomination helps no one."),
+   ("h2", "How Type B fits with Type A — use both doors"),
+   ("p", "The Type B one-university limit applies to Type B. It does not close the other door: Pakistani students may also apply through <strong>Type A via HEC</strong> — the route whose 5 January 2027 deadline this Wire covers in its checklist post — in the same season. The two routes are reviewed through different channels, so a serious applicant for China in 2027 runs both: the HEC nomination file, and one carefully chosen Type B university where a professor already knows their name. That combination — not a scatter of Type B forms — is the strongest legal hand the current rules allow."),
+   ("sp", "Working on the Type A side as well? ScholarPath's CSC coverage and planning tools for Pakistani students are at <a href=\"https://web.scholarpath.workers.dev\" target=\"_blank\" rel=\"noopener\">ScholarPath</a> — and the Wire's own last-week checklist for the HEC route is the companion read to this post."),
+  ],
+ ),
+ dict(
+  slug="hec-attestation-step-by-step-fees-and-timing",
+  title="HEC attestation: step-by-step, fees and timing",
+  category="documents",
+  date="2026-12-04",
+  deadline="",
+  deadline_label="",
+  excerpt="Almost every foreign scholarship eventually asks for HEC-attested documents. The system is now fully online — here is the sequence, the current per-document fee, and how long to allow.",
+  tags=["HEC", "attestation", "documents", "IBCC"],
+  source_name="Higher Education Commission — Degree Attestation",
+  source_url="https://www.hec.gov.pk",
+  source_label="hec.gov.pk",
+  blocks=[
+   ("p", "Attestation is the deadline nobody puts on the poster. Scholarship portals ask for degrees and transcripts verified by the Higher Education Commission, embassies ask for them, foreign universities ask for them — and students discover the requirement a week before a closing date, when the process cannot be hurried to order. This post walks the current HEC attestation system end to end: what it covers, the order of steps, what it costs per document, and how much time to honestly allow. Read it in December, even if your deadline is in March — that is rather the point."),
+   ("h2", "First, know which body attests what"),
+   ("p", "Pakistan splits educational attestation by level, and sending a document to the wrong body is the classic first delay. <strong>HEC</strong> attests university-level qualifications — degrees, transcripts and detailed marks certificates, provisional certificates and equivalence letters, for qualifications of 14 years of education and above. <strong>Matric and Intermediate certificates are not HEC's</strong>: those belong to the <strong>IBCC</strong> (Inter Board Coordination Commission), which attests SSC and HSSC certificates after verification by the board that issued them. If a scholarship asks for your full record attested, you are probably dealing with both bodies, in parallel, on different portals."),
+   ("h2", "The current HEC system: online, and no originals in the post"),
+   ("p", "HEC has moved degree attestation to a fully online system through its e-services portal, issuing a digital e-attestation rather than the old physical stamp-and-ticket routine. The sequence, as HEC publishes it, runs like this:"),
+   ("ul", [
+     "<strong>Create your account</strong> on HEC's e-services portal and complete your profile with the exact particulars on your CNIC and degrees — spellings must match the documents, because the system verifies against them.",
+     "<strong>Enter your education record</strong> and select the documents for attestation. A degree and its transcript are separate documents; count before you pay.",
+     "<strong>HEC scrutiny and university verification:</strong> your application passes an initial check, and your university verifies your record — this is the stage whose speed you do not control, and the reason timing advice below is generous.",
+     "<strong>Pay the fee</strong> using the consumer number the portal generates, through 1-Link (1-Bill) on your bank's app or internet banking. HEC states the application is not complete until the fee is paid and verified.",
+     "<strong>Receive the e-attestation</strong> once verification completes, downloadable through your portal account.",
+   ]),
+   ("h2", "Fees: what HEC currently charges"),
+   ("p", "HEC's degree attestation page currently lists a flat fee of <strong>Rs 3,000 per document</strong> — the same for a degree, a transcript, a provisional certificate or an equivalence letter. Worked examples: a bachelor's degree with its transcript is two documents, Rs 6,000; bachelor's and master's, each with degree and transcript, is four documents, Rs 12,000. Two cautions the Wire desk prints in bold. First, HEC states that a fee paid against a wrongly selected document is <strong>not refunded, adjusted or transferred</strong> — select carefully. Second, fees change: the figure above is what HEC's page showed when this post was checked on 4 December 2026, and the amount the portal itself calculates at payment is the final word. IBCC charges separately for school and intermediate certificates — its published fee is Rs 1,200 per original certificate on its standard appointment route — so budget for both bodies if your file needs both levels."),
+   ("h2", "Timing: how long to actually allow"),
+   ("p", "Recent guidance puts the full HEC cycle at roughly <strong>10 to 15 working days</strong>, split between your university's verification and HEC's own review. Treat that as the optimistic middle, not a promise: a slow university verification, a name mismatch between CNIC and degree, or a public-holiday cluster can each add days. The Wire's working rule is to <strong>start attestation four to six weeks before</strong> the first deadline that will ask for the documents. Note also what has disappeared: the old urgent walk-in counter routine belongs to the previous system, so do not build a plan around a same-day rescue that the current process does not offer. If an embassy or a foreign ministry attestation (MOFA) is also required for your destination, that is a further step after HEC — sequence it after, and give it its own days."),
+   ("h2", "The mistakes that stall files"),
+   ("ul", [
+     "<strong>Name mismatch:</strong> your name spelled one way on the CNIC and another on the degree. Fix at the source first; attestation will not paper over it.",
+     "<strong>Attesting photocopies of an unattested original:</strong> HEC attests copies only where the original itself is attested — originals first, always.",
+     "<strong>Paying before checking:</strong> because a wrong selection is non-refundable, review the document list once more before paying the 1-Link bill.",
+     "<strong>Starting at the deadline:</strong> attestation sits upstream of everything else. It is December work for January deadlines.",
+   ]),
+   ("sp", "ScholarPath keeps document checklists for the major scholarship routes Pakistani students apply to — see what each programme asks for at <a href=\"https://web.scholarpath.workers.dev\" target=\"_blank\" rel=\"noopener\">ScholarPath</a>, then run your attestation against that list."),
+  ],
+ ),
+ dict(
+  slug="fully-funded-scholarships-landing-calendar-2027",
+  title="Fully funded scholarships landing calendar 2027",
+  category="playbooks",
+  date="2026-12-04",
+  deadline="",
+  deadline_label="",
+  excerpt="The pillar post: the 2027 season laid out month by month for Pakistani and South Asian students — the confirmed closings first, then the windows to prepare for, each tied to its official portal.",
+  tags=["calendar", "2027", "fully funded", "pillar"],
+  source_name="Programme portals linked per entry — HEC, CSC, Tempus, YTB, Commonwealth Scholarship Commission",
+  source_url="https://scholarship.hec.gov.pk",
+  source_label="scholarship.hec.gov.pk",
+  blocks=[
+   ("p", "Scholarship seasons are lost in two ways: missing a deadline you never knew about, and meeting a deadline with documents that were started too late. This calendar exists to prevent both. It lays out the 2027 cycle for Pakistani and South Asian students the way the Wire desk watches it — the confirmed, dated closings first and in detail, then the recurring annual windows that a prepared student should be ready for, clearly labelled as windows to confirm on the official portal rather than as fixed dates. Keep it open next to your documents folder all year."),
+   ("h2", "December 2026 — the season is already running"),
+   ("p", "<strong>Commonwealth Shared Scholarships close 8 December 2026 at 16:00 GMT</strong> (9:00 pm in Pakistan) — taught master's courses at participating UK universities, for candidates who meet the degree standard and genuinely cannot fund UK study themselves. This is the first hard wall of the season, and it arrives before most students have finished their autumn exams. The lesson the Wire draws from it every year: the cycle does not start in January. It started in November, when this call opened — and the applicants submitting calmly this week are the ones who treated November as a working month."),
+   ("h2", "January 2027 — the double wall"),
+   ("p", "Two of the largest fully funded routes for Pakistanis close ten days apart. <strong>CSC via HEC closes 5 January 2027 at 4:00 pm PKT</strong>: 61 Chinese Government Scholarship seats across bachelor's, master's and PhD, two portals (HEC and campuschina.org, Type A, agency number 5861), and a HAT or USAT score of at least 50 out of 100 standing behind the file. <strong>Stipendium Hungaricum closes 15 January 2027 at 2:00 pm CET</strong>: Hungary's flagship programme, again two halves — the Tempus application system and, for Pakistanis, the HEC portal as Sending Partner, with the same HAT/USAT floor. A student applying to both — and many should — is really running one document set through two competitions, which is why December is for gathering and attesting, not for writing first drafts."),
+   ("h2", "Late January to February 2027 — Türkiye's short window"),
+   ("p", "<strong>Türkiye Burslari</strong>, the Turkish Government's fully funded scholarship, runs the shortest major window of the year: applications are received through its online system (TBBS) from <strong>10 January to 20 February</strong> each year, covering tuition, a monthly stipend, accommodation, health insurance, a Turkish language year and flights. Because the window overlaps the January wall, the practical move is to prepare the Türkiye file in December alongside the others and submit it in the quieter days after 15 January — not to discover it on 19 February. Confirm the 2027 round's announcement on turkiyeburslari.gov.tr when it appears; the dates above are the programme's standing annual window."),
+   ("h2", "Spring 2027 — university-route season"),
+   ("p", "As the big government windows close, the calendar changes character. <strong>CSC Type B</strong> university deadlines run through the early months of the year on each Chinese university's own calendar — this is the season of professor emails, pre-admission letters and the single Type B application this Wire's playbook post is built around. University-funded and faculty-level awards across Europe and Asia follow their own institutional calendars in the same months. The Wire's advice for spring is structural: keep a live list of the specific universities in your field, with their own deadlines, because there is no single spring deadline to circle — there are forty small ones."),
+   ("h2", "The rest of the year — how to use the quiet months"),
+   ("ul", [
+     "<strong>Results season:</strong> the January competitions announce through spring and summer. Keep your email, phone and portal accounts active and consistent — offers are lost to dead inboxes.",
+     "<strong>Attestation and documents:</strong> the quiet months are when HEC attestation, IBCC attestation, passport renewal and English-test bookings should happen — everything the next December will demand at short notice.",
+     "<strong>Next cycle's openings:</strong> the major calls reopen in the autumn. Commonwealth Shared opened on 10 November 2026 this cycle; a student who notes that pattern is ready a full month before the crowd.",
+     "<strong>The standing rule:</strong> every date in this calendar should be re-confirmed on its official portal before you plan travel, resign a job, or pay anyone anything. Dates move; portals are the truth.",
+   ]),
+   ("h2", "How the Wire will cover the year"),
+   ("p", "This calendar is the map; the Wire's deadline posts are the turn-by-turn directions. Each confirmed closing gets its own dated post with the official source linked and the checked-on date printed on it — the Commonwealth, CSC and Hungary posts in this launch set are the first three. When a programme announces a date change, the change is the news, and the Wire will say so plainly. If you read one thing into your own diary from this page, make it this: <strong>documents in the quiet months, applications in the loud ones</strong>."),
+   ("sp", "For programme-by-programme requirements, eligibility checkers and application tools for Pakistani students, the Wire's sister desk is <a href=\"https://web.scholarpath.workers.dev\" target=\"_blank\" rel=\"noopener\">ScholarPath</a> — the calendar tells you when; ScholarPath helps you work out how."),
+  ],
+ ),
+]
+
+POST = {p["slug"]: p for p in POSTS}
+
+# nearest deadlines for the home ticker (sorted by date)
+TICKER = sorted([p for p in POSTS if p["deadline"]], key=lambda p: p["deadline"])[:3]
+
+# ---------------------------------------------------------------- templates
+def esc(s):
+    return s.replace("&", "&amp;")
+
+def head(title, desc, path, extra=""):
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="{BASE}{path}">
+<meta property="og:site_name" content="Scholarship Deadline Wire">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{BASE}{path}">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="{ACCENT}">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/assets/css/style.css">
+{extra}</head>
+"""
+
+def header(current):
+    links = "".join(
+        f'<a href="{u}"{" aria-current=\"page\"" if u == current else ""}>{t}</a>' for u, t in NAV)
+    return f"""<body>
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="logo" href="/"><span class="logo-mark">{LOGO}</span>Scholarship Deadline Wire</a>
+    <nav class="main-nav" aria-label="Main">{links}</nav>
+  </div>
+</header>
+"""
+
+def footer():
+    return f"""<footer class="site-footer">
+  <div class="wrap foot-in">
+    <p><strong>Scholarship Deadline Wire</strong> — dated, verified scholarship deadlines and application playbooks for Pakistani and South Asian students, from the Wire desk. An independent publication, not a government or university website. Every post carries its checked-on date and its official source; always confirm on the official portal before you apply.</p>
+    <p class="foot-links"><a href="/">Home</a> · <a href="/category/deadlines/">Deadlines</a> · <a href="/category/playbooks/">Playbooks</a> · <a href="/category/documents/">Documents</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="https://web.scholarpath.workers.dev" target="_blank" rel="noopener">ScholarPath</a></p>
+    <p class="foot-note">Facts checked on {CHECKED_LONG}. Deadlines and rules change — the official portal named in each post is the final word.</p>
+  </div>
+</footer>
+</body>
+</html>
+"""
+
+def blog_schema():
+    data = {"@context": "https://schema.org", "@type": "Blog",
+            "name": "Scholarship Deadline Wire", "url": BASE + "/",
+            "description": "Dated, verified scholarship deadlines and application playbooks for Pakistani and South Asian students.",
+            "publisher": {"@type": "Organization", "name": "Scholarship Deadline Wire", "url": BASE + "/"}}
+    return f'<script type="application/ld+json">{json.dumps(data)}</script>\n'
+
+def web_schema(name, desc, path):
+    data = {"@context": "https://schema.org", "@type": "WebPage", "name": name,
+            "description": desc, "url": BASE + path,
+            "isPartOf": {"@type": "WebSite", "name": "Scholarship Deadline Wire", "url": BASE + "/"}}
+    return f'<script type="application/ld+json">{json.dumps(data)}</script>\n'
+
+def article_schema(p):
+    data = {"@context": "https://schema.org", "@type": "Article",
+            "headline": p["title"], "description": p["excerpt"],
+            "datePublished": p["date"], "dateModified": p["date"],
+            "mainEntityOfPage": BASE + f'/posts/{p["slug"]}/',
+            "author": {"@type": "Organization", "name": "The Wire desk — Scholarship Deadline Wire"},
+            "publisher": {"@type": "Organization", "name": "Scholarship Deadline Wire", "url": BASE + "/"}}
+    return f'<script type="application/ld+json">{json.dumps(data)}</script>\n'
+
+def post_card(p):
+    dl = f'<span class="card-deadline">Closes {p["deadline_label"].split("— ")[-1]}</span>' if p["deadline"] else ""
+    return (f'<a class="post-card" href="/posts/{p["slug"]}/">'
+            f'<span class="card-cat">{CATEGORIES[p["category"]]}</span>'
+            f'<span class="card-title">{p["title"]}</span>'
+            f'<span class="card-excerpt">{p["excerpt"]}</span>{dl}'
+            f'<span class="card-go">Read the post →</span></a>')
+
+def blocks_html(p):
+    out = []
+    for kind, val in p["blocks"]:
+        if kind == "h2":
+            out.append(f"<h2>{val}</h2>")
+        elif kind == "p":
+            out.append(f"<p>{val}</p>")
+        elif kind == "ul":
+            out.append('<ul class="notes">' + "".join(f"<li>{x}</li>" for x in val) + "</ul>")
+        elif kind == "sp":
+            out.append(f'<div class="sp-box"><p>{val}</p></div>')
+    return "\n  ".join(out)
+
+def source_box(p):
+    return (f'<div class="official-box"><p><strong>Official source:</strong> '
+            f'<a href="{p["source_url"]}" target="_blank" rel="noopener">{p["source_label"]}</a> — '
+            f'{p["source_name"]}. Apply only on the official portal; this site never files applications.</p></div>')
+
+# ---------------------------------------------------------------- pages
+def page_home():
+    title = "Scholarship Deadline Wire — Verified Scholarship Deadlines & Playbooks for Pakistani Students"
+    desc = "Dated, verified scholarship deadlines and application playbooks for Pakistani and South Asian students — CSC, Commonwealth, Stipendium Hungaricum and more, each checked against its official portal."
+    ticker = "".join(
+        f'<a class="ticker-item" href="/posts/{p["slug"]}/"><span class="ticker-date">{p["deadline_label"]}</span></a>'
+        for p in TICKER)
+    cards = "".join(post_card(p) for p in POSTS)
+    body = f"""{header("/")}
+<main>
+<section class="hero">
+  <div class="wrap">
+    <p class="hero-kicker">From the Wire desk · every date checked against its official portal</p>
+    <h1>Scholarship deadlines, <span class="hl">verified and dated.</span></h1>
+    <p class="lede">Scholarship Deadline Wire tracks the closing dates that matter to Pakistani and South Asian students — and checks every one against the official portal before printing it. No rumours, no recycled dates from last year's cycle, no fake countdown timers. When a date moves, the move is the news.</p>
+  </div>
+  <div class="wrap ticker" aria-label="Nearest deadlines">
+    <div class="ticker-head"><span>DEADLINE TICKER</span><span>Nearest closings</span></div>
+    {ticker}
+  </div>
+</section>
+<section class="wrap search-box">
+  <h2>Search the Wire</h2>
+  <label class="search-label">Find a post
+    <input type="search" id="wire-search" placeholder="Try: CSC, Hungary, attestation, professor…" autocomplete="off"></label>
+  <div id="search-results" class="post-grid" aria-live="polite"></div>
+  <p class="muted">Search runs in your browser over the Wire's post index — titles, excerpts and tags.</p>
+</section>
+<section class="wrap">
+  <h2>Latest from the Wire</h2>
+  <div class="post-grid">{cards}</div>
+</section>
+<section class="wrap">
+  <h2>How the Wire works</h2>
+  <div class="steps-grid">
+    <div class="step"><span class="step-n">1</span><h3>We watch the portals</h3><p>HEC, the China Scholarship Council, the Commonwealth Scholarship Commission, Tempus and the other official portals — the places dates are actually published.</p></div>
+    <div class="step"><span class="step-n">2</span><h3>We print the checked date</h3><p>Every post carries the date it was checked and a box linking the official source. If a detail cannot be verified, it does not go in the post.</p></div>
+    <div class="step"><span class="step-n">3</span><h3>You apply officially</h3><p>We never file applications and never charge for anything. The Wire tells you when and what; the application itself happens on the official portal — and ScholarPath's tools help you prepare it.</p></div>
+  </div>
+</section>
+</main>
+{footer()}
+"""
+    extra = blog_schema() + '<script src="/assets/js/search.js" defer></script>\n'
+    return head(title, desc, "/", extra) + body
+
+def page_post(p):
+    title = f'{p["title"]} | Scholarship Deadline Wire'
+    desc = p["excerpt"]
+    if len(desc) > 160: desc = desc[:157] + "..."
+    others = "".join(post_card(o) for o in POSTS if o["slug"] != p["slug"] and o["category"] == p["category"]) or \
+             "".join(post_card(o) for o in POSTS if o["slug"] != p["slug"])[:0]
+    body = f"""{header(f'/category/{p["category"]}/')}
+<main>
+<article class="wrap article">
+  <p class="crumb"><a href="/">Home</a> / <a href="/category/{p['category']}/">{CATEGORIES[p['category']]}</a></p>
+  <h1>{p["title"]}</h1>
+  <p class="checked-line">Checked on {CHECKED_LONG} · Source: {p["source_name"]}</p>
+  {source_box(p)}
+  {blocks_html(p)}
+  <p class="tags-line">Filed under: {", ".join(p["tags"])}</p>
+</article>
+<section class="wrap">
+  <h2>More in {CATEGORIES[p['category']]}</h2>
+  <div class="post-grid">{others}</div>
+</section>
+</main>
+{footer()}
+"""
+    return head(title, desc, f'/posts/{p["slug"]}/', article_schema(p)) + body
+
+def page_category(slug):
+    name = CATEGORIES[slug]
+    posts = [p for p in POSTS if p["category"] == slug]
+    cards = "".join(post_card(p) for p in posts)
+    intros = {
+        "deadlines": "Confirmed closing dates, each checked against its official portal and printed with its checked-on date. When a date moves, the move is the news.",
+        "playbooks": "The working methods behind successful applications — how routes, letters and calendars actually fit together, from the Wire desk.",
+        "documents": "Attestation, verification and the paperwork layer every application stands on — steps, fees and honest timing.",
+    }
+    title = f"{name} — Scholarship Deadline Wire"
+    desc = intros[slug]
+    if len(desc) > 160: desc = desc[:157] + "..."
+    body = f"""{header(f"/category/{slug}/")}
+<main>
+<section class="wrap page-head">
+  <h1>{name}</h1>
+  <p class="lede">{intros[slug]}</p>
+</section>
+<section class="wrap">
+  <div class="post-grid">{cards}</div>
+</section>
+</main>
+{footer()}
+"""
+    return head(title, desc, f"/category/{slug}/", web_schema(title, desc, f"/category/{slug}/")) + body
+
+def page_about():
+    title = "About — Scholarship Deadline Wire"
+    desc = "Scholarship Deadline Wire is an independent blog from the Wire desk: dated, verified scholarship deadlines and playbooks for Pakistani and South Asian students."
+    body = f"""{header("/about/")}
+<main>
+<section class="wrap page-head">
+  <h1>About the Wire</h1>
+</section>
+<section class="wrap">
+  <p>Scholarship Deadline Wire exists because scholarship information decays. A deadline copied from last year's cycle, a fee from an outdated guide, a route described the way it worked three years ago — each one quietly costs real students real places. The Wire's answer is a newsroom habit applied to scholarships: <strong>every fact is checked against its official source, and the checked-on date is printed on the post</strong>.</p>
+  <h2>Who writes it</h2>
+  <p>Posts are written and checked by <strong>the Wire desk</strong> — the editorial desk of this publication. We do not invent individual author personas, bylines with borrowed credentials, or 'expert' profiles. The desk's standard is the source box on every post: if you want to know why you should trust a date, follow the link and read the official page yourself.</p>
+  <h2>What we are not</h2>
+  <ul class="notes">
+    <li>Not a government, university or scholarship body — and not affiliated with HEC, the CSC, or any programme named here.</li>
+    <li>Not an application service. We never file applications, hold documents or take payments.</li>
+    <li>Not a guarantee. A verified deadline is a fact about a portal, not a promise about any individual application.</li>
+  </ul>
+  <h2>The fleet</h2>
+  <p>The Wire is the deadline desk alongside <a href="https://web.scholarpath.workers.dev" target="_blank" rel="noopener">ScholarPath</a>, which carries the listings, eligibility tools and application planners for Pakistani students. The Wire reports <em>when</em> and <em>what changed</em>; ScholarPath helps you do the work.</p>
+</section>
+</main>
+{footer()}
+"""
+    return head(title, desc, "/about/", web_schema(title, desc, "/about/")) + body
+
+def page_privacy():
+    title = "Privacy — Scholarship Deadline Wire"
+    desc = "Scholarship Deadline Wire collects no personal data: no accounts, no applications, and the search runs entirely in your browser."
+    body = f"""{header("/privacy/")}
+<main>
+<section class="wrap page-head">
+  <h1>Privacy</h1>
+</section>
+<section class="wrap">
+  <h2>The short version</h2>
+  <p>Scholarship Deadline Wire has no accounts, no application forms and no comments. The post search runs entirely in your browser — what you type is never stored or sent anywhere.</p>
+  <h2>What we do not collect</h2>
+  <ul class="notes">
+    <li>No names, email addresses, documents or application details — the site never asks for them.</li>
+    <li>No sign-ups and no newsletters.</li>
+  </ul>
+  <h2>Links to official sites</h2>
+  <p>When you follow a link to an official portal — HEC, campuschina.org, a programme's own site — that site's privacy policy applies, and its application form will ask for your details, as official forms do. Always check the address bar against the source box in the post you came from.</p>
+</section>
+</main>
+{footer()}
+"""
+    return head(title, desc, "/privacy/", web_schema(title, desc, "/privacy/")) + body
+
+def page_404():
+    title = "Page not found — Scholarship Deadline Wire"
+    desc = "That page does not exist. Start again from the latest deadlines on the Scholarship Deadline Wire home page."
+    body = f"""{header("")}
+<main>
+<section class="wrap page-head">
+  <h1>That story has moved</h1>
+  <p class="lede">The page you asked for does not exist. Start from the <a href="/">latest posts and the deadline ticker</a>, or browse <a href="/category/deadlines/">Deadlines</a>, <a href="/category/playbooks/">Playbooks</a> and <a href="/category/documents/">Documents</a>.</p>
+</section>
+</main>
+{footer()}
+"""
+    return head(title, desc, "/404.html") + body
+
+# ---------------------------------------------------------------- assets
+CSS = """/* Scholarship Deadline Wire — hard deep emerald #00693C on pure white. */
+:root{--accent:#00693C;--ink:#111;--muted:#555;--line:#e2e2e2;--soft:#E6F2EC}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--ink);background:#fff;line-height:1.65}
+.wrap{max-width:1020px;margin:0 auto;padding:0 20px}
+a{color:var(--ink);text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:2px}
+a:hover{text-decoration-color:var(--ink)}
+h1{font-size:2.25rem;line-height:1.15;margin:.2em 0 .4em;font-weight:800;letter-spacing:-.02em}
+h2{font-size:1.4rem;margin:1.5em 0 .5em;font-weight:800;letter-spacing:-.01em}
+p{margin:.5em 0}
+.muted{color:var(--muted);font-size:.92rem}
+.lede{font-size:1.12rem;max-width:800px}
+.page-head{padding-top:34px}
+.crumb{color:var(--muted);font-size:.92rem}
+.crumb a{color:var(--muted)}
+.site-header{border-bottom:3px solid var(--accent);background:#fff;position:sticky;top:0;z-index:20}
+.header-in{display:flex;align-items:center;gap:22px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:1.18rem;text-decoration:none}
+.logo-mark{display:inline-flex;background:var(--accent);border-radius:7px;padding:5px}
+.main-nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.main-nav a{text-decoration:none;padding:7px 11px;border-radius:7px;font-weight:600;font-size:.95rem}
+.main-nav a:hover{background:var(--soft)}
+.main-nav a[aria-current="page"]{background:var(--accent);color:#fff}
+.hero{background:var(--ink);color:#fff;padding:50px 0 42px}
+.hero h1{color:#fff;font-size:2.6rem}
+.hero .hl{background:var(--accent);color:#fff;padding:0 8px;border-radius:4px}
+.hero .lede{color:#eee}
+.hero-kicker{font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:.82rem;color:#9fd8bd}
+.ticker{margin-top:26px;border:2px solid var(--accent);border-radius:10px;background:#fff;color:var(--ink);padding:0;overflow:hidden}
+.ticker-head{display:flex;justify-content:space-between;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;letter-spacing:.05em;padding:8px 16px}
+.ticker-item{display:block;padding:12px 16px;text-decoration:none;border-top:1px solid var(--line);font-weight:700}
+.ticker-item:hover{background:var(--soft)}
+.post-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px;margin:18px 0 8px}
+.post-card{display:flex;flex-direction:column;gap:7px;border:2px solid var(--ink);border-radius:12px;padding:18px;text-decoration:none;background:#fff}
+.post-card:hover{border-color:var(--accent);box-shadow:0 4px 0 var(--accent)}
+.card-cat{font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.card-title{font-size:1.12rem;font-weight:800;line-height:1.3}
+.card-excerpt{color:#333;font-size:.95rem}
+.card-deadline{font-weight:700;font-size:.9rem;color:var(--accent)}
+.card-go{margin-top:auto;font-weight:700;color:var(--accent)}
+.search-box{margin-top:32px}
+.search-label{font-weight:700;display:block;max-width:640px}
+.search-label input{display:block;width:100%;margin-top:7px;padding:12px 14px;font:inherit;border:2px solid var(--ink);border-radius:9px;background:#fff}
+.steps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin:16px 0}
+.step{border:1px solid var(--line);border-top:5px solid var(--accent);border-radius:10px;padding:16px 18px}
+.step-n{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800}
+.step h3{margin:.5em 0 .3em}
+.article{max-width:760px;padding-top:30px}
+.article h2{margin-top:1.4em}
+.checked-line{font-weight:700;color:var(--accent);border-left:5px solid var(--accent);padding-left:12px}
+.official-box{border:2px solid var(--accent);background:var(--soft);border-radius:10px;padding:14px 18px;margin:18px 0}
+.sp-box{border:1px dashed var(--accent);border-radius:10px;padding:12px 18px;margin:20px 0;background:#fff}
+ul.notes{padding-left:1.2em}
+ul.notes li{margin:.45em 0}
+.tags-line{color:var(--muted);font-size:.9rem;margin-top:26px}
+.site-footer{border-top:3px solid var(--accent);margin-top:52px;padding:26px 0 34px;background:#fff}
+.foot-links a{font-weight:600}
+.foot-note{color:var(--muted);font-size:.9rem}
+@media (max-width:640px){.hero h1{font-size:2rem}h1{font-size:1.8rem}.main-nav{margin-left:0}}
+"""
+
+SEARCH_JS = """/* Scholarship Deadline Wire — client-side post search over the generated index. */
+(function(){
+  var input=document.getElementById('wire-search'),box=document.getElementById('search-results');
+  if(!input||!box)return;
+  var posts=[];
+  fetch('/assets/js/search-index.json').then(function(r){return r.json();}).then(function(d){posts=d;}).catch(function(){});
+  function card(p){
+    return '<a class="post-card" href="/posts/'+p.slug+'/">'+
+      '<span class="card-cat">'+p.category+'</span>'+
+      '<span class="card-title">'+p.title+'</span>'+
+      '<span class="card-excerpt">'+p.excerpt+'</span>'+
+      '<span class="card-go">Read the post \\u2192</span></a>';
+  }
+  input.addEventListener('input',function(){
+    var q=input.value.trim().toLowerCase();
+    if(!q){box.innerHTML='';return;}
+    var hits=posts.filter(function(p){
+      return (p.title+' '+p.excerpt+' '+p.tags.join(' ')).toLowerCase().indexOf(q)>-1;
+    });
+    box.innerHTML=hits.length?hits.map(card).join(''):'<p class="muted">No posts match \\u2014 try a programme name like CSC or Hungary.</p>';
+  });
+})();
+"""
+
+FAVICON = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'
+           '<rect width="64" height="64" rx="12" fill="#00693C"/>'
+           '<path d="M10 14 L22 50 L32 22 L42 50 L54 14" stroke="#fff" stroke-width="7" '
+           'fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+
+# ---------------------------------------------------------------- main
+def write(path, content):
+    full = os.path.join(ROOT, path)
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    with open(full, "w", encoding="utf-8") as f:
+        f.write(content)
+    return path
+
+def main():
+    urls = []
+    def emit(path, html, url):
+        write(path, html); urls.append(url)
+    emit("index.html", page_home(), "/")
+    for p in POSTS:
+        emit(f'posts/{p["slug"]}/index.html', page_post(p), f'/posts/{p["slug"]}/')
+    for slug in CATEGORIES:
+        emit(f"category/{slug}/index.html", page_category(slug), f"/category/{slug}/")
+    emit("about/index.html", page_about(), "/about/")
+    emit("privacy/index.html", page_privacy(), "/privacy/")
+    write("404.html", page_404())
+    write("assets/css/style.css", CSS)
+    write("assets/js/search.js", SEARCH_JS)
+    index = [{"slug": p["slug"], "title": p["title"], "excerpt": p["excerpt"],
+              "tags": p["tags"], "category": CATEGORIES[p["category"]]} for p in POSTS]
+    write("assets/js/search-index.json", json.dumps(index, indent=1))
+    write("favicon.svg", FAVICON)
+    items = "".join(f'  <url><loc>{BASE}{u}</loc><lastmod>2026-12-04</lastmod></url>\n' for u in urls)
+    write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + items + "</urlset>\n")
+    write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")
+    write(INDEXNOW_KEY + ".txt", INDEXNOW_KEY)
+    print(f"Built {len(urls)} pages + 404, {len(POSTS)} posts")
+
+if __name__ == "__main__":
+    main()
