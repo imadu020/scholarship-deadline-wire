@@ -561,8 +561,25 @@ def header(current):
 </header>
 """
 
+RELATED_SITES = [
+    ("ScholarPath", "https://web.scholarpath.workers.dev", "Scholarships for Pakistani students, checked by a person, with deadlines and eligibility"),
+    ("Meritwala", "https://meritwala.pages.dev", "MDCAT merit calculator and closing-merit tables for medical colleges"),
+    ("GradeHisab", "https://gradehisab.pages.dev", "GPA and CGPA calculators and grade converters"),
+    ("PakCalc", "https://pakcalc.pages.dev", "Pakistan income tax and salary calculators for 2026-27"),
+]
+
+def related_sites():
+    cards = "".join(
+        f'<a class="related-card" href="{u}"><span class="related-name">{n}</span>'
+        f'<span class="related-desc">{d}</span></a>' for n, u, d in RELATED_SITES)
+    return f"""<section class="related-sites wrap">
+  <h2>Related sites</h2>
+  <div class="related-grid">{cards}</div>
+</section>
+"""
+
 def footer():
-    return f"""<footer class="site-footer">
+    return related_sites() + f"""<footer class="site-footer">
   <div class="wrap foot-in">
     <p><strong>Scholarship Deadline Wire</strong> — dated, verified scholarship deadlines and application playbooks for Pakistani and South Asian students, from the Wire desk. An independent publication, not a government or university website. Every post carries its checked-on date and its official source; always confirm on the official portal before you apply.</p>
     <p class="foot-links"><a href="/">Home</a> · <a href="/deadline-calendar/">Deadline Calendar</a> · <a href="/category/deadlines/">Deadlines</a> · <a href="/category/playbooks/">Playbooks</a> · <a href="/category/documents/">Documents</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="https://web.scholarpath.workers.dev" target="_blank" rel="noopener">ScholarPath</a></p>
@@ -972,6 +989,13 @@ p{margin:.5em 0}
 ul.notes{padding-left:1.2em}
 ul.notes li{margin:.45em 0}
 .tags-line{color:var(--muted);font-size:.9rem;margin-top:26px}
+.related-sites{margin-top:44px}
+.related-sites h2{margin-bottom:.2em}
+.related-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin:14px 0 4px}
+.related-card{display:flex;flex-direction:column;gap:5px;border:2px solid var(--ink);border-radius:12px;padding:15px 17px;text-decoration:none;background:#fff}
+.related-card:hover{border-color:var(--accent);box-shadow:0 4px 0 var(--accent)}
+.related-name{font-weight:800;font-size:1.05rem;color:var(--accent)}
+.related-desc{color:#333;font-size:.92rem}
 .site-footer{border-top:3px solid var(--accent);margin-top:52px;padding:26px 0 34px;background:#fff}
 .foot-links a{font-weight:600}
 .foot-note{color:var(--muted);font-size:.9rem}
