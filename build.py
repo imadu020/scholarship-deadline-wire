@@ -561,6 +561,7 @@ def header(current):
     <nav class="main-nav" aria-label="Main">{links}</nav>
   </div>
 </header>
+<div class="ad-slot leader-slot" data-slot="page-top"></div>
 """
 
 RELATED_SITES = [
@@ -665,13 +666,14 @@ def directory_section():
 
 
 def footer():
-    return related_sites() + f"""<footer class="site-footer">
+    return '<div class="ad-slot" data-slot="page-bottom"></div>\n' + related_sites() + f"""<footer class="site-footer">
   <div class="wrap foot-in">
     <p><strong>Scholarship Deadline Wire</strong> — dated, verified scholarship deadlines and application playbooks for Pakistani and South Asian students, from the Wire desk. An independent publication, not a government or university website. Every post carries its checked-on date and its official source; always confirm on the official portal before you apply.</p>
-    <p class="foot-links"><a href="/">Home</a> · <a href="/deadline-calendar/">Deadline Calendar</a> · <a href="/category/deadlines/">Deadlines</a> · <a href="/category/playbooks/">Playbooks</a> · <a href="/category/documents/">Documents</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/#all-our-websites">All our websites</a> · <a href="https://web.scholarpath.workers.dev" target="_blank" rel="noopener">ScholarPath</a></p>
+    <p class="foot-links"><a href="/">Home</a> · <a href="/deadline-calendar/">Deadline Calendar</a> · <a href="/category/deadlines/">Deadlines</a> · <a href="/category/playbooks/">Playbooks</a> · <a href="/category/documents/">Documents</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/#all-our-websites">All our websites</a> · <a href="https://web.scholarpath.workers.dev" target="_blank" rel="noopener">ScholarPath</a> · <a href="https://araplhn.org/4/b069326e7a1867bd5da851f0b3059a1c" target="_blank" rel="sponsored noopener">Sponsored</a></p>
     <p class="foot-note">Facts checked on {CHECKED_LONG}. Deadlines and rules change — the official portal named in each post is the final word.</p>
   </div>
 </footer>
+<script src="/assets/js/ads.js" defer></script>
 </body>
 </html>
 """
@@ -997,6 +999,8 @@ def page_privacy():
     <li>No names, email addresses, documents or application details — the site never asks for them.</li>
     <li>No sign-ups and no newsletters.</li>
   </ul>
+  <h2>Advertising</h2>
+  <p>This site shows ads served by Adsterra; ad partners may use cookies to show and measure ads.</p>
   <h2>Links to official sites</h2>
   <p>When you follow a link to an official portal — HEC, campuschina.org, a programme's own site — that site's privacy policy applies, and its application form will ask for your details, as official forms do. Always check the address bar against the source box in the post you came from.</p>
 </section>
@@ -1111,6 +1115,11 @@ ul.notes li{margin:.45em 0}
 .faq-item h3{margin:.2em 0 .3em;font-size:1.05rem}
 .faq-item p{margin:.2em 0}
 @media (max-width:640px){.hero h1{font-size:2rem}h1{font-size:1.8rem}.main-nav{margin-left:0}}
+
+.ad-slot{margin:22px auto;text-align:center}
+.ad-label{display:none;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#666;text-align:center;margin-bottom:6px}
+.ad-slot.filled .ad-label{display:block}
+@media (max-width:760px){.ad-slot.leader-slot{display:none}}
 """
 
 SEARCH_JS = """/* Scholarship Deadline Wire — client-side post search over the generated index. */
