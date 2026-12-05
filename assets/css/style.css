@@ -61,6 +61,14 @@ ul.notes li{margin:.45em 0}
 .related-card:hover{border-color:var(--accent);box-shadow:0 4px 0 var(--accent)}
 .related-name{font-weight:800;font-size:1.05rem;color:var(--accent)}
 .related-desc{color:#333;font-size:.92rem}
+.fleet-directory{margin-top:44px}
+.dir-intro{color:var(--muted,#555);font-size:.92rem}
+.dir-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:4px 24px}
+.dir-group h3{font-size:.95rem;color:var(--accent);margin:14px 0 4px}
+.dir-list{list-style:none;margin:0;padding:0}
+.dir-list li{font-size:.9rem;margin:.32em 0;color:var(--muted,#555)}
+.dir-list a{font-weight:700;color:var(--accent);text-decoration:none}
+.dir-list a:hover{text-decoration:underline}
 .site-footer{border-top:3px solid var(--accent);margin-top:52px;padding:26px 0 34px;background:#fff}
 .foot-links a{font-weight:600}
 .foot-note{color:var(--muted);font-size:.9rem}
