@@ -9,8 +9,8 @@ import json, os
 
 BASE = "https://scholarship-deadline-wire.pages.dev"
 ROOT = os.path.dirname(os.path.abspath(__file__))
-CHECKED = "4 Dec 2026"
-CHECKED_LONG = "4 December 2026"
+CHECKED = "5 Dec 2026"
+CHECKED_LONG = "5 December 2026"
 INDEXNOW_KEY = "6515cdd5e23e92ff4ef1e79a3f29c312"
 ACCENT = "#00693C"
 SCHOLARPATH = "https://web.scholarpath.workers.dev"
@@ -19,7 +19,7 @@ LOGO = ('<svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true">'
         '<path d="M10 14 L22 50 L32 22 L42 50 L54 14" stroke="#fff" stroke-width="7" '
         'fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>')
 
-NAV = [("/", "Home"), ("/category/deadlines/", "Deadlines"),
+NAV = [("/", "Home"), ("/deadline-calendar/", "Deadline Calendar"), ("/category/deadlines/", "Deadlines"),
        ("/category/playbooks/", "Playbooks"), ("/category/documents/", "Documents"),
        ("/about/", "About")]
 
@@ -407,6 +407,117 @@ POSTS += [
  ),
 ]
 
+POSTS += [
+ dict(
+  slug="scholarship-age-limits-by-programme-one-table",
+  title="Scholarship age limits by programme, in one table",
+  category="playbooks",
+  date="2026-12-05",
+  deadline="",
+  deadline_label="",
+  excerpt="Age limits are the eligibility rule students check last and lose on first. The Wire checked the official eligibility pages today: CSC, Türkiye Burslari and Stipendium Hungaricum side by side — plus the two programmes on this Wire that publish no age limit at all.",
+  tags=["age limits", "eligibility", "CSC", "Türkiye Burslari", "Stipendium Hungaricum"],
+  source_name="China Scholarship Council — Chinese Government Scholarship eligibility (via campuschina.org); Türkiye Scholarships criteria (turkiyeburslari.gov.tr); Stipendium Hungaricum call (stipendiumhungaricum.hu)",
+  source_url="https://www.campuschina.org",
+  source_label="campuschina.org",
+  blocks=[
+   ("p", "Every cycle, students spend weeks on essays for programmes whose age rule removed them before a human ever opened the file. Age limits are not advice or guidance — they are screens, applied mechanically, and no statement of purpose argues with them. So the Wire desk checked the official eligibility pages of the programmes this site covers, today, 5 December 2026, and put the verified limits in one table. Where a programme publishes no age limit, this post says exactly that — because a limit invented by a listicle is its own kind of misinformation."),
+   ("h2", "The verified table"),
+   ("table", (["Programme", "Bachelor's", "Master's", "PhD"], [
+     ["<strong>Chinese Government Scholarship (CSC)</strong> — China", "Under 25", "Under 35", "Under 40"],
+     ["<strong>Türkiye Burslari</strong> — Türkiye", "Under 21", "Under 30", "Under 35"],
+     ["<strong>Stipendium Hungaricum</strong> — Hungary", "18 or over by 31 Aug 2027 — no upper limit stated", "18 or over by 31 Aug 2027 — no upper limit stated", "18 or over by 31 Aug 2027 — no upper limit stated"],
+   ])),
+   ("h2", "How to read each line"),
+   ("p", "<strong>CSC (China).</strong> The China Scholarship Council's published eligibility sets the ceiling by level: a high-school graduate under 25 for undergraduate programmes, a bachelor's holder under 35 for master's, and a master's holder under 40 for doctoral study. These limits apply across the CSC routes Pakistani students use — the Type A file through HEC (agency number 5861, closing 5 January 2027) and the single Type B university application alike. If you turn 35 before applying for a master's, the CSC door is closed regardless of your HAT score; plan around Türkiye or Hungary instead, while their windows fit."),
+   ("p", "<strong>Türkiye Burslari.</strong> Türkiye Scholarships publishes the tightest limits on this page: under 21 for undergraduate, under 30 for master's and under 35 for PhD programmes, checked as part of the programme's basic criteria before expert review. The same official criteria set minimum academic achievement — 70% for bachelor's applicants, 75% for master's and PhD, 90% for health sciences (medicine, dentistry, pharmacy). The application window is the standing annual one, 10 January to 20 February through the TBBS system — which makes December the month to check your date of birth against the table, not February."),
+   ("p", "<strong>Stipendium Hungaricum.</strong> Hungary's programme runs the opposite way: its call sets a floor, not a ceiling. Applicants must be at least 18 years old by 31 August of the year studies begin — 31 August 2027 for this cycle — and the call states no upper age limit. For an older master's or PhD candidate who has aged out of the CSC and Türkiye screens, this is a genuine, published difference, not a loophole: the competition is decided by nomination through HEC as Sending Partner and the HAT or USAT floor of 50%, not by age."),
+   ("h2", "The programmes with no published age limit"),
+   ("p", "Two programmes covered by this Wire publish <strong>no age limit</strong> in their eligibility conditions, and the Wire prints that as a finding, not a gap. <strong>Commonwealth Shared Scholarships</strong> list citizenship, the degree standard (upper second class or equivalent route), financial need, availability to start in September/October 2027 and the high-income-country rule — no age line. <strong>Gates Cambridge</strong> sets its test by citizenship outside the UK, an eligible postgraduate course and its four selection criteria — again, no age line. If a consultancy page quotes you an age limit for either programme, ask for the official page it came from. The Wire could not find one, on the official pages, today."),
+   ("h2", "What to do with this table"),
+   ("ul", [
+     "<strong>Check yourself first, documents second.</strong> Run your date of birth down the table before you spend a rupee on attestation or a week on an essay.",
+     "<strong>Re-route, don't despair.</strong> Aging out of one programme usually leaves another open — the January season (CSC 5 January, Stipendium Hungaricum 15 January, Türkiye's window opening 10 January) is three different age policies running at once.",
+     "<strong>Re-check each cycle.</strong> Limits are republished with each call. The figures above are what the official pages stated when checked on 5 December 2026; the call for the cycle you actually apply in is the final word.",
+   ]),
+   ("sp", "ScholarPath's programme listings for Pakistani students carry the eligibility logic route by route — check yours at <a href=\"https://web.scholarpath.workers.dev\" target=\"_blank\" rel=\"noopener\">ScholarPath</a> before you commit to a programme whose screen you cannot pass."),
+  ],
+ ),
+ dict(
+  slug="cgpa-3-0-to-3-5-fully-funded-routes-still-open",
+  title="CGPA 3.0–3.5: which fully funded routes stay open",
+  category="playbooks",
+  date="2026-12-05",
+  deadline="",
+  deadline_label="",
+  excerpt="A CGPA between 3.0 and 3.5 closes some doors — the Wire will name them — but the biggest January routes for Pakistani students screen on published tests and percentages, not on a CGPA cutoff. Here is the honest map, programme by programme.",
+  tags=["CGPA", "eligibility", "CSC", "Stipendium Hungaricum", "Türkiye Burslari", "playbook"],
+  source_name="HEC — Chinese Government Scholarship Program 2027-28; Türkiye Scholarships criteria",
+  source_url="https://scholarship.hec.gov.pk",
+  source_label="scholarship.hec.gov.pk",
+  blocks=[
+   ("p", "This is the question the Wire desk hears in every scholarship group, usually phrased as a verdict on the student: 'my CGPA is 3.2 — is anything fully funded still open to me?' The honest answer is that CGPA is one screen among several, and for the largest routes Pakistani students apply to this winter, it is not the screen the official calls lead with. What follows is programme by programme, taken only from the published conditions the Wire has verified — including the one major programme where a mid-range CGPA genuinely is a problem, because a playbook that hides the bad news is not a playbook."),
+   ("h2", "CSC via HEC (China) — the published gate is the test, not a CGPA line"),
+   ("p", "HEC's call for the Chinese Government Scholarship 2027-28 — 61 seats, closing 5 January 2027 — puts its stated screen on the <strong>HAT or USAT score: at least 50 out of 100</strong>, alongside nationality, the completed degree for your level, and the CSC's age limits (under 35 for master's, under 40 for PhD). The call's published conditions do not set a CGPA cutoff for nomination. That does not make grades irrelevant — HEC nominates from a competitive pool and universities read transcripts — but it means a 3.0–3.5 candidate is <strong>in the competition on the published rules</strong>, and the variable they can still move this month is the file itself: a study plan written for the named programme, documents that match across both portals, and a valid test score already on record."),
+   ("h2", "Stipendium Hungaricum (Hungary) — same test floor, no age ceiling"),
+   ("p", "The Hungarian route runs through the same HEC machinery: nomination by HEC as Sending Partner, with the <strong>HAT or USAT floor of 50%</strong> on the HEC side, and the Tempus application with two programme choices by 15 January 2027. The programme's call sets no upper age limit, and the selection that follows nomination sits with the Hungarian universities and their own admission judgements on your record as a whole. For a mid-CGPA applicant, the practical read is the same as CSC: you are not screened out by a published CGPA line; you are competing, and programme choice — picking fields and universities where your record is genuinely strong — is where the competition is won or lost."),
+   ("h2", "Türkiye Burslari — percentages, published plainly"),
+   ("p", "Türkiye Scholarships is the one January-season programme that publishes a hard academic floor, and it publishes it in <strong>percentages, not CGPA</strong>: minimum academic achievement of <strong>70% for bachelor's applicants, 75% for master's and PhD applicants, and 90% for health sciences</strong>. Two cautions follow. First, read the percentage on your own transcript or marks sheet — do not convert your CGPA with a formula you found on a forum and then rule yourself in or out on the result; where a conversion is needed, it is the one your university or HEC applies. Second, if your percentage clears the floor, you pass the screen — selection after that is competitive, but the floor itself does not rise because other applicants are stronger. The window runs 10 January to 20 February, so the check takes five minutes and should happen this week."),
+   ("h2", "The door that does narrow: Commonwealth Shared"),
+   ("p", "Honesty requires naming the exception. Commonwealth Shared Scholarships require, by September 2027, a first degree of at least <strong>upper second class (2:1) standard</strong> — or a second-class degree plus a relevant postgraduate qualification — and the Commission states it cannot substitute work experience for that requirement. A CGPA in the low 3s may or may not equate to that standard depending on your university's grading; what the Wire can say plainly is that this is a published grade standard, checked as eligibility, and a candidate whose degree clearly falls below it should spend their December on the January routes above rather than on a file that fails its first screen. Note also that this cycle's Commonwealth Shared deadline is 8 December 2026 — days away — which settles the question for most readers this year in any case."),
+   ("h2", "Merit competitions and the professor route"),
+   ("p", "Two more routes judge the whole record rather than a single number. <strong>Politecnico di Milano's merit scholarships</strong> are decided by an appointed Commission from among admitted students — your admission record, taken together, is the case. And under <strong>CSC Type B</strong>, the single university application is built around a supervisor's acceptance: a professor who has read your research proposal and agreed to supervise you is evidence about your ability that sits alongside the transcript, which is exactly why the Wire's acceptance-letter playbook matters more for a 3.0–3.5 PhD candidate than for anyone else. Research fit, a credible proposal and a named supervisor are the currencies these routes trade in."),
+   ("h2", "The working plan for a 3.0–3.5 candidate"),
+   ("ul", [
+     "<strong>Protect the test score.</strong> On both HEC routes the published floor is 50 out of 100 on HAT or USAT — a score below it ends the file whatever your CGPA is; a valid score at or above it keeps you in.",
+     "<strong>Check Türkiye by percentage, not by CGPA folklore</strong> — 70/75/90 by level, from your own marks documents.",
+     "<strong>Spend the effort where judgement is holistic:</strong> programme choice, the study plan or research proposal, and — for Type B — the professor email.",
+     "<strong>Have documents ready:</strong> HEC attestation takes weeks, not days; a competitive file that cannot produce attested documents on request loses to a ready one.",
+   ]),
+   ("p", "A CGPA of 3.0–3.5 is a fact about your file, not a verdict on it. The programmes above publish their screens; run yourself against the real ones, in writing, and you will find the season is more open than the group-chat consensus suggests."),
+   ("sp", "ScholarPath's listings spell out the requirements route by route for Pakistani students — compare your record against them at <a href=\"https://web.scholarpath.workers.dev\" target=\"_blank\" rel=\"noopener\">ScholarPath</a>, and use this Wire's deadline calendar to sequence the applications."),
+  ],
+ ),
+ dict(
+  slug="rejected-last-cycle-five-fixable-reasons",
+  title="Rejected last cycle: the 5 fixable reasons",
+  category="playbooks",
+  date="2026-12-05",
+  deadline="",
+  deadline_label="",
+  excerpt="Most scholarship rejections the Wire sees are not verdicts on ability. They are mechanical failures — one portal of two, a draft left unsubmitted, a reference never uploaded. The five that repeat every cycle, and the fix for each before the January walls.",
+  tags=["rejection", "mistakes", "CSC", "HEC", "checklist", "playbook"],
+  source_name="HEC — Chinese Government Scholarship Program 2027-28",
+  source_url="https://scholarship.hec.gov.pk",
+  source_label="scholarship.hec.gov.pk",
+  blocks=[
+   ("p", "When a strong student is rejected, the story they tell themselves is about merit: the grades were not high enough, the essay was not brilliant enough. Sometimes that is true. But the failures the Wire desk can actually document, cycle after cycle, are mostly mechanical — applications that were never complete in the system's eyes, however good the student behind them was. None of the five below requires you to become a different applicant. All five are fixable in December, before the January deadlines (CSC via HEC on 5 January, Stipendium Hungaricum on 15 January) test them again."),
+   ("h2", "1. One portal of two — the application that existed in one country only"),
+   ("p", "The single most destructive pattern on this Wire's beat. CSC Type A through HEC lives in <strong>two portals</strong>: HEC's, which builds the nomination pool, and campuschina.org, which holds the scholarship application under Type A with agency number <strong>5861</strong>. Stipendium Hungaricum has the same anatomy: the Tempus system plus the HEC portal as Sending Partner. Every cycle, candidates submit beautifully on one side and never open the other — and each side, seeing nothing, moves on without them. <strong>The fix:</strong> treat the pair as one application. The Wire's two-portal post walks the full mechanics and the ten-minute verification — both portals open, both statuses read, both screenshots saved — and it should be done this week, not in the deadline's shadow."),
+   ("h2", "2. The draft that was never submitted"),
+   ("p", "HEC states its rule in plain words: it considers only applications marked <strong>Submitted</strong> on its portal; a saved draft is not an application. The same logic runs through every system on this page — a form at 100% that was never finally submitted scores exactly zero, and the applicant often discovers it only when results are announced for a competition they were never in. Portals also punish the opposite habit: Commonwealth Shared applications <strong>cannot be edited after submitting</strong>, so the sequence matters — complete, proofread in the summary, then submit, in that order. <strong>The fix:</strong> submit days early, then log back in and read the status word with your own eyes. 'Submitted' is the only confirmation that counts; a filled form is a hope."),
+   ("h2", "3. The test score that was missing, low or out of window"),
+   ("p", "Both HEC routes stand on a published floor: a valid <strong>HAT (master's and PhD) or USAT (bachelor's) score of at least 50 out of 100</strong>. Files fail here three ways — no score at all because registration was left until it had closed (for the CSC round, ETC registration closed on 22 November 2026), a score below the floor, or a score outside HEC's published validity window that the applicant assumed would be accepted. <strong>The fix:</strong> in December, the question is verification, not registration — open your HEC profile, confirm the score is recorded, valid and uploaded as a document. If it is not there, the January routes that depend on it are already decided, and your honest move is to build for the next test window and the routes that do not require it, rather than submit a file with a known hole in it."),
+   ("h2", "4. Documents that were incomplete — or contradicted each other"),
+   ("p", "The Commonwealth Scholarship Commission states that applications without the full supporting documentation by the closing date are <strong>considered ineligible</strong> — and names the traps: transcripts missing pages, and references that never arrived because applicants assumed referees uploaded them (under that scheme, <strong>you</strong> collect and upload the references yourself). The cross-portal version of the same failure is the mismatched pair: a name spelled one way on the HEC file and another on the CSC file, a degree entered on one side and missing on the other, a passport number that does not match. Two files that cannot be confidently joined invite exactly the suspicion you would expect. Add the quiet killer — <strong>attestation started too late</strong>: HEC attestation runs roughly 10 to 15 working days through university verification, and a file that cannot produce attested documents when asked loses to one that can. <strong>The fix:</strong> one master document set, identical everywhere, checked page by page; references chased by you, early; attestation begun four to six weeks before it is needed — which, for January deadlines, means now."),
+   ("h2", "5. Aiming at a target that was never open to you"),
+   ("p", "The last failure is a reading failure. Commonwealth Shared funds <strong>specific approved courses at participating universities</strong> — a course off the list cannot carry the award, however strong the admission. Politecnico di Milano's merit call admitted only students who had <strong>submitted admission and paid the fee between 1 October and 1 December 2026</strong> — a gate that closed before the scholarship form did. Gates Cambridge has <strong>no single deadline</strong>: your course's funding deadline — 8 December 2026 or 6 January 2027 — is the date, and an earlier course application deadline overrides it. Age screens belong in this family too: CSC's under-25/35/40 and Türkiye's under-21/30/35 limits are applied before merit is ever discussed. <strong>The fix:</strong> before writing anything, read the programme's own eligibility page and write down, in a row, the course list rule, the gates and their dates, and the screens that apply to you. Twenty minutes of reading in December is the cheapest application work there is."),
+   ("h2", "The pattern underneath all five"),
+   ("p", "Notice what is absent from this list: 'the essay was not good enough' and 'the grades were too low'. Those judgements happen, but they happen to <em>complete</em> applications. The five reasons above strike before judgement begins — they are how complete-looking files quietly remove themselves. Which is good news, of the only kind this desk trades in: every one of them is a process, and a process can be fixed by the same student who failed it last cycle, in the weeks before the next wall."),
+   ("sp", "ScholarPath's document checklists and planning tools for Pakistani students are at <a href=\"https://web.scholarpath.workers.dev\" target=\"_blank\" rel=\"noopener\">ScholarPath</a> — run your file against them while the fixes are still cheap."),
+  ],
+ ),
+]
+
+# programme + levels for the deadline calendar (from the verified post data above)
+DEADLINE_META = {
+ "commonwealth-shared-closing-8-december-2026-who-should-still-apply": ("Commonwealth Shared Scholarships (UK)", ["Master"]),
+ "gates-cambridge-december-round-8-december-2026-who-applies": ("Gates Cambridge (UK)", ["Master", "PhD"]),
+ "politecnico-di-milano-merit-scholarships-closing-15-december-2026": ("Politecnico di Milano Merit Scholarships (Italy)", ["Master"]),
+ "csc-via-hec-closing-5-january-2027-last-week-checklist": ("CSC via HEC — Chinese Government Scholarship (China)", ["Bachelor", "Master", "PhD"]),
+ "stipendium-hungaricum-15-january-2027-hec-route-vs-direct-route": ("Stipendium Hungaricum (Hungary)", ["Bachelor", "Master", "PhD"]),
+}
+
 POST = {p["slug"]: p for p in POSTS}
 
 # nearest deadlines for the home ticker (sorted by date)
@@ -454,7 +565,7 @@ def footer():
     return f"""<footer class="site-footer">
   <div class="wrap foot-in">
     <p><strong>Scholarship Deadline Wire</strong> — dated, verified scholarship deadlines and application playbooks for Pakistani and South Asian students, from the Wire desk. An independent publication, not a government or university website. Every post carries its checked-on date and its official source; always confirm on the official portal before you apply.</p>
-    <p class="foot-links"><a href="/">Home</a> · <a href="/category/deadlines/">Deadlines</a> · <a href="/category/playbooks/">Playbooks</a> · <a href="/category/documents/">Documents</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="https://web.scholarpath.workers.dev" target="_blank" rel="noopener">ScholarPath</a></p>
+    <p class="foot-links"><a href="/">Home</a> · <a href="/deadline-calendar/">Deadline Calendar</a> · <a href="/category/deadlines/">Deadlines</a> · <a href="/category/playbooks/">Playbooks</a> · <a href="/category/documents/">Documents</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="https://web.scholarpath.workers.dev" target="_blank" rel="noopener">ScholarPath</a></p>
     <p class="foot-note">Facts checked on {CHECKED_LONG}. Deadlines and rules change — the official portal named in each post is the final word.</p>
   </div>
 </footer>
@@ -501,6 +612,11 @@ def blocks_html(p):
             out.append(f"<p>{val}</p>")
         elif kind == "ul":
             out.append('<ul class="notes">' + "".join(f"<li>{x}</li>" for x in val) + "</ul>")
+        elif kind == "table":
+            heads, rows = val
+            th = "".join(f"<th>{h}</th>" for h in heads)
+            trs = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in rows)
+            out.append(f'<div class="tbl-wrap"><table class="data-table"><thead><tr>{th}</tr></thead><tbody>{trs}</tbody></table></div>')
         elif kind == "sp":
             out.append(f'<div class="sp-box"><p>{val}</p></div>')
     return "\n  ".join(out)
@@ -509,6 +625,133 @@ def source_box(p):
     return (f'<div class="official-box"><p><strong>Official source:</strong> '
             f'<a href="{p["source_url"]}" target="_blank" rel="noopener">{p["source_label"]}</a> — '
             f'{p["source_name"]}. Apply only on the official portal; this site never files applications.</p></div>')
+
+FAQS = [
+ ("When does CSC via HEC close for 2027-28?",
+  "The HEC portal for the Chinese Government Scholarship Program 2027-28 closes on 5 January 2027 at 4:00 pm Pakistan time. The application is only complete when it is submitted on BOTH portals: the HEC scholarship portal and the CSC portal at campuschina.org, under Program Category Type A with agency number 5861."),
+ ("What HAT or USAT score do I need for CSC and Stipendium Hungaricum?",
+  "HEC requires a valid HAT score (master's and PhD applicants) or USAT score (bachelor's applicants) of at least 50 out of 100 for both the CSC via HEC call and the Stipendium Hungaricum nomination route."),
+ ("When does Stipendium Hungaricum close, and how do Pakistanis apply?",
+  "Stipendium Hungaricum closes on 15 January 2027 at 2:00 pm CET (6:00 pm in Pakistan). Pakistani applicants must complete two halves: the Tempus application system and the HEC scholarship portal, because HEC is Pakistan's Sending Partner for the programme."),
+ ("When do Commonwealth Shared Scholarships close?",
+  "Commonwealth Shared Scholarships for 2027/28 close at 16:00 GMT on 8 December 2026 — 9:00 pm Pakistan time. Applications go through CSC Central, and a separate application to the university for the approved course is also required."),
+ ("How much does HEC attestation cost and how long does it take?",
+  "HEC's degree attestation page listed a flat fee of Rs 3,000 per document when checked on 5 December 2026 — a degree and its transcript are two documents. The full cycle takes roughly 10 to 15 working days, so start four to six weeks before the deadline that needs the documents."),
+ ("When is the Türkiye Burslari application window?",
+  "Türkiye Burslari receives applications through its online system (TBBS) from 10 January to 20 February each year. Its published criteria include age limits (under 21 bachelor's, under 30 master's, under 35 PhD) and minimum academic achievement of 70% for bachelor's and 75% for master's and PhD applicants."),
+ ("Does Scholarship Deadline Wire charge anything or file applications?",
+  "No. The Wire is a free, independent publication. It never files applications, holds documents or takes payments — every application happens on the official portal named in each post."),
+]
+
+def faq_schema():
+    data = {"@context": "https://schema.org", "@type": "FAQPage",
+            "mainEntity": [{"@type": "Question", "name": q,
+                            "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQS]}
+    return f'<script type="application/ld+json">{json.dumps(data)}</script>\n'
+
+def faq_html():
+    items = "".join(
+        f'<div class="faq-item"><h3>{q}</h3><p>{a}</p></div>' for q, a in FAQS)
+    return (f'<section class="wrap"><h2>Questions students actually ask</h2>'
+            f'<div class="faq-list">{items}</div>'
+            f'<p class="muted">Answers use only facts already verified on this Wire, checked on {CHECKED_LONG}. '
+            f'Full detail — and the official source — is in the linked posts and the '
+            f'<a href="/deadline-calendar/">deadline calendar</a>.</p></section>')
+
+def calendar_rows():
+    seen, rows = set(), []
+    for p in POSTS:
+        if not p["deadline"] or p["slug"] not in DEADLINE_META:
+            continue
+        prog, levels = DEADLINE_META[p["slug"]]
+        key = (prog, p["deadline"])
+        if key in seen:
+            continue
+        seen.add(key)
+        rows.append((p["deadline"], prog, levels, p))
+    return sorted(rows, key=lambda r: r[0])
+
+def page_calendar():
+    title = "Deadline Calendar — Scholarship Deadline Wire"
+    desc = "Every scholarship deadline the Wire has verified, in one sortable table: filter by month and level, with live countdowns computed from the official closing dates."
+    trs = []
+    for d, prog, levels, p in calendar_rows():
+        month = d[:7]
+        trs.append(
+            f'<tr data-deadline="{d}" data-month="{month}" data-levels="{",".join(levels)}">'
+            f'<td><strong>{prog}</strong></td>'
+            f'<td>{", ".join(levels)}</td>'
+            f'<td>{p["deadline_label"]}</td>'
+            f'<td><span class="count-badge" data-countdown>…</span></td>'
+            f'<td><a href="/posts/{p["slug"]}/">Read the post →</a></td></tr>')
+    body = f"""{header("/deadline-calendar/")}
+<main>
+<section class="wrap page-head">
+  <h1>Deadline calendar</h1>
+  <p class="lede">Every closing date the Wire has verified against its official portal, in one table. Filter by month or by level; the countdown badges are computed in your browser from the closing dates in the posts — no fake timers, and a date only appears here if a full post on this Wire stands behind it. Checked on {CHECKED_LONG}.</p>
+</section>
+<section class="wrap">
+  <div class="cal-controls">
+    <label>Month
+      <select id="cal-month">
+        <option value="">All months</option>
+        <option value="2026-12">December 2026</option>
+        <option value="2027-01">January 2027</option>
+      </select></label>
+    <label>Level
+      <select id="cal-level">
+        <option value="">All levels</option>
+        <option value="Bachelor">Bachelor</option>
+        <option value="Master">Master</option>
+        <option value="PhD">PhD</option>
+      </select></label>
+  </div>
+  <div class="tbl-wrap"><table class="data-table" id="cal-table">
+    <thead><tr><th>Programme</th><th>Level</th><th>Closes</th><th>Time left</th><th>Full post</th></tr></thead>
+    <tbody>{''.join(trs)}</tbody>
+  </table></div>
+  <p class="muted" id="cal-empty" hidden>No deadlines match that filter — clear a filter to see the full board.</p>
+  <p>Looking further ahead? The <a href="/posts/fully-funded-scholarships-landing-calendar-2027/">2027 landing calendar</a> lays out the whole season month by month, including the windows — like Türkiye Burslari, 10 January to 20 February — that recur each year and are confirmed on the official portal when each round is announced.</p>
+</section>
+</main>
+{footer()}
+"""
+    extra = web_schema(title, desc, "/deadline-calendar/") + '<script src="/assets/js/calendar.js" defer></script>\n'
+    return head(title, desc, "/deadline-calendar/", extra) + body
+
+CALENDAR_JS = """/* Scholarship Deadline Wire — deadline calendar: live countdowns + filters.
+   Countdowns are computed from the closing dates printed in the posts. */
+(function(){
+  var rows=Array.prototype.slice.call(document.querySelectorAll('#cal-table tbody tr'));
+  if(!rows.length)return;
+  function badge(el,d){
+    var now=new Date(); now.setHours(0,0,0,0);
+    var parts=d.split('-'), end=new Date(+parts[0],+parts[1]-1,+parts[2]);
+    var days=Math.round((end-now)/86400000);
+    if(days<0){el.textContent='Closed';el.classList.add('is-closed');}
+    else if(days===0){el.textContent='Closes today';el.classList.add('is-today');}
+    else if(days===1){el.textContent='1 day left';el.classList.add('is-soon');}
+    else{el.textContent=days+' days left'; if(days<=14)el.classList.add('is-soon');}
+  }
+  rows.forEach(function(r){
+    var b=r.querySelector('[data-countdown]');
+    if(b)badge(b,r.getAttribute('data-deadline'));
+  });
+  var mSel=document.getElementById('cal-month'),lSel=document.getElementById('cal-level'),
+      empty=document.getElementById('cal-empty');
+  function apply(){
+    var m=mSel?mSel.value:'', l=lSel?lSel.value:'', visible=0;
+    rows.forEach(function(r){
+      var ok=(!m||r.getAttribute('data-month')===m)&&
+             (!l||(','+r.getAttribute('data-levels')+',').indexOf(','+l+',')>-1);
+      r.style.display=ok?'':'none'; if(ok)visible++;
+    });
+    if(empty)empty.hidden=visible>0;
+  }
+  if(mSel)mSel.addEventListener('change',apply);
+  if(lSel)lSel.addEventListener('change',apply);
+})();
+"""
 
 # ---------------------------------------------------------------- pages
 def page_home():
@@ -542,6 +785,7 @@ def page_home():
   <h2>Latest from the Wire</h2>
   <div class="post-grid">{cards}</div>
 </section>
+{faq_html()}
 <section class="wrap">
   <h2>How the Wire works</h2>
   <div class="steps-grid">
@@ -553,7 +797,7 @@ def page_home():
 </main>
 {footer()}
 """
-    extra = blog_schema() + '<script src="/assets/js/search.js" defer></script>\n'
+    extra = blog_schema() + faq_schema() + '<script src="/assets/js/search.js" defer></script>\n'
     return head(title, desc, "/", extra) + body
 
 def page_post(p):
@@ -731,6 +975,22 @@ ul.notes li{margin:.45em 0}
 .site-footer{border-top:3px solid var(--accent);margin-top:52px;padding:26px 0 34px;background:#fff}
 .foot-links a{font-weight:600}
 .foot-note{color:var(--muted);font-size:.9rem}
+.tbl-wrap{overflow-x:auto;margin:16px 0}
+.data-table{border-collapse:collapse;width:100%;min-width:560px}
+.data-table th{background:var(--accent);color:#fff;text-align:left;padding:10px 12px;font-size:.92rem}
+.data-table td{border:1px solid var(--line);padding:10px 12px;vertical-align:top}
+.data-table tbody tr:nth-child(even){background:var(--soft)}
+.count-badge{display:inline-block;font-weight:800;font-size:.85rem;border:2px solid var(--accent);color:var(--accent);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.count-badge.is-soon{background:var(--accent);color:#fff}
+.count-badge.is-today{background:var(--ink);border-color:var(--ink);color:#fff}
+.count-badge.is-closed{border-color:var(--muted);color:var(--muted)}
+.cal-controls{display:flex;gap:16px;flex-wrap:wrap;margin:14px 0 4px}
+.cal-controls label{font-weight:700}
+.cal-controls select{display:block;margin-top:5px;padding:9px 11px;font:inherit;border:2px solid var(--ink);border-radius:8px;background:#fff}
+.faq-list{display:grid;gap:14px;margin:16px 0}
+.faq-item{border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:8px;padding:12px 16px}
+.faq-item h3{margin:.2em 0 .3em;font-size:1.05rem}
+.faq-item p{margin:.2em 0}
 @media (max-width:640px){.hero h1{font-size:2rem}h1{font-size:1.8rem}.main-nav{margin-left:0}}
 """
 
@@ -776,6 +1036,7 @@ def main():
     def emit(path, html, url):
         write(path, html); urls.append(url)
     emit("index.html", page_home(), "/")
+    emit("deadline-calendar/index.html", page_calendar(), "/deadline-calendar/")
     for p in POSTS:
         emit(f'posts/{p["slug"]}/index.html', page_post(p), f'/posts/{p["slug"]}/')
     for slug in CATEGORIES:
@@ -785,11 +1046,12 @@ def main():
     write("404.html", page_404())
     write("assets/css/style.css", CSS)
     write("assets/js/search.js", SEARCH_JS)
+    write("assets/js/calendar.js", CALENDAR_JS)
     index = [{"slug": p["slug"], "title": p["title"], "excerpt": p["excerpt"],
               "tags": p["tags"], "category": CATEGORIES[p["category"]]} for p in POSTS]
     write("assets/js/search-index.json", json.dumps(index, indent=1))
     write("favicon.svg", FAVICON)
-    items = "".join(f'  <url><loc>{BASE}{u}</loc><lastmod>2026-12-04</lastmod></url>\n' for u in urls)
+    items = "".join(f'  <url><loc>{BASE}{u}</loc><lastmod>2026-12-05</lastmod></url>\n' for u in urls)
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + items + "</urlset>\n")
     write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")
     write(INDEXNOW_KEY + ".txt", INDEXNOW_KEY)

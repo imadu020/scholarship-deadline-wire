@@ -124,5 +124,46 @@
    "deadline"
   ],
   "category": "Deadlines"
+ },
+ {
+  "slug": "scholarship-age-limits-by-programme-one-table",
+  "title": "Scholarship age limits by programme, in one table",
+  "excerpt": "Age limits are the eligibility rule students check last and lose on first. The Wire checked the official eligibility pages today: CSC, T\u00fcrkiye Burslari and Stipendium Hungaricum side by side \u2014 plus the two programmes on this Wire that publish no age limit at all.",
+  "tags": [
+   "age limits",
+   "eligibility",
+   "CSC",
+   "T\u00fcrkiye Burslari",
+   "Stipendium Hungaricum"
+  ],
+  "category": "Playbooks"
+ },
+ {
+  "slug": "cgpa-3-0-to-3-5-fully-funded-routes-still-open",
+  "title": "CGPA 3.0\u20133.5: which fully funded routes stay open",
+  "excerpt": "A CGPA between 3.0 and 3.5 closes some doors \u2014 the Wire will name them \u2014 but the biggest January routes for Pakistani students screen on published tests and percentages, not on a CGPA cutoff. Here is the honest map, programme by programme.",
+  "tags": [
+   "CGPA",
+   "eligibility",
+   "CSC",
+   "Stipendium Hungaricum",
+   "T\u00fcrkiye Burslari",
+   "playbook"
+  ],
+  "category": "Playbooks"
+ },
+ {
+  "slug": "rejected-last-cycle-five-fixable-reasons",
+  "title": "Rejected last cycle: the 5 fixable reasons",
+  "excerpt": "Most scholarship rejections the Wire sees are not verdicts on ability. They are mechanical failures \u2014 one portal of two, a draft left unsubmitted, a reference never uploaded. The five that repeat every cycle, and the fix for each before the January walls.",
+  "tags": [
+   "rejection",
+   "mistakes",
+   "CSC",
+   "HEC",
+   "checklist",
+   "playbook"
+  ],
+  "category": "Playbooks"
  }
 ]

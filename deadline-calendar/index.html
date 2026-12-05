@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deadline Calendar — Scholarship Deadline Wire</title>
+<meta name="description" content="Every scholarship deadline the Wire has verified, in one sortable table: filter by month and level, with live countdowns computed from the official closing dates.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://scholarship-deadline-wire.pages.dev/deadline-calendar/">
+<meta property="og:site_name" content="Scholarship Deadline Wire">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Deadline Calendar — Scholarship Deadline Wire">
+<meta property="og:description" content="Every scholarship deadline the Wire has verified, in one sortable table: filter by month and level, with live countdowns computed from the official closing dates.">
+<meta property="og:url" content="https://scholarship-deadline-wire.pages.dev/deadline-calendar/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#00693C">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Deadline Calendar \u2014 Scholarship Deadline Wire", "description": "Every scholarship deadline the Wire has verified, in one sortable table: filter by month and level, with live countdowns computed from the official closing dates.", "url": "https://scholarship-deadline-wire.pages.dev/deadline-calendar/", "isPartOf": {"@type": "WebSite", "name": "Scholarship Deadline Wire", "url": "https://scholarship-deadline-wire.pages.dev/"}}</script>
+<script src="/assets/js/calendar.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="logo" href="/"><span class="logo-mark"><svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 14 L22 50 L32 22 L42 50 L54 14" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Scholarship Deadline Wire</a>
+    <nav class="main-nav" aria-label="Main"><a href="/">Home</a><a href="/deadline-calendar/" aria-current="page">Deadline Calendar</a><a href="/category/deadlines/">Deadlines</a><a href="/category/playbooks/">Playbooks</a><a href="/category/documents/">Documents</a><a href="/about/">About</a></nav>
+  </div>
+</header>
+
+<main>
+<section class="wrap page-head">
+  <h1>Deadline calendar</h1>
+  <p class="lede">Every closing date the Wire has verified against its official portal, in one table. Filter by month or by level; the countdown badges are computed in your browser from the closing dates in the posts — no fake timers, and a date only appears here if a full post on this Wire stands behind it. Checked on 5 December 2026.</p>
+</section>
+<section class="wrap">
+  <div class="cal-controls">
+    <label>Month
+      <select id="cal-month">
+        <option value="">All months</option>
+        <option value="2026-12">December 2026</option>
+        <option value="2027-01">January 2027</option>
+      </select></label>
+    <label>Level
+      <select id="cal-level">
+        <option value="">All levels</option>
+        <option value="Bachelor">Bachelor</option>
+        <option value="Master">Master</option>
+        <option value="PhD">PhD</option>
+      </select></label>
+  </div>
+  <div class="tbl-wrap"><table class="data-table" id="cal-table">
+    <thead><tr><th>Programme</th><th>Level</th><th>Closes</th><th>Time left</th><th>Full post</th></tr></thead>
+    <tbody><tr data-deadline="2026-12-08" data-month="2026-12" data-levels="Master"><td><strong>Commonwealth Shared Scholarships (UK)</strong></td><td>Master</td><td>Commonwealth Shared Scholarships — closes 8 Dec 2026, 16:00 GMT</td><td><span class="count-badge" data-countdown>…</span></td><td><a href="/posts/commonwealth-shared-closing-8-december-2026-who-should-still-apply/">Read the post →</a></td></tr><tr data-deadline="2026-12-08" data-month="2026-12" data-levels="Master,PhD"><td><strong>Gates Cambridge (UK)</strong></td><td>Master, PhD</td><td>Gates Cambridge (December-course round) — closes 8 Dec 2026, 11:59 pm UK time</td><td><span class="count-badge" data-countdown>…</span></td><td><a href="/posts/gates-cambridge-december-round-8-december-2026-who-applies/">Read the post →</a></td></tr><tr data-deadline="2026-12-15" data-month="2026-12" data-levels="Master"><td><strong>Politecnico di Milano Merit Scholarships (Italy)</strong></td><td>Master</td><td>Politecnico di Milano Merit Call 2027-28 — closes 15 Dec 2026, 12:00 noon Italian time</td><td><span class="count-badge" data-countdown>…</span></td><td><a href="/posts/politecnico-di-milano-merit-scholarships-closing-15-december-2026/">Read the post →</a></td></tr><tr data-deadline="2027-01-05" data-month="2027-01" data-levels="Bachelor,Master,PhD"><td><strong>CSC via HEC — Chinese Government Scholarship (China)</strong></td><td>Bachelor, Master, PhD</td><td>CSC via HEC (Type A) — closes 5 Jan 2027, 4:00 pm PKT</td><td><span class="count-badge" data-countdown>…</span></td><td><a href="/posts/csc-via-hec-closing-5-january-2027-last-week-checklist/">Read the post →</a></td></tr><tr data-deadline="2027-01-15" data-month="2027-01" data-levels="Bachelor,Master,PhD"><td><strong>Stipendium Hungaricum (Hungary)</strong></td><td>Bachelor, Master, PhD</td><td>Stipendium Hungaricum — closes 15 Jan 2027, 2:00 pm CET</td><td><span class="count-badge" data-countdown>…</span></td><td><a href="/posts/stipendium-hungaricum-15-january-2027-hec-route-vs-direct-route/">Read the post →</a></td></tr></tbody>
+  </table></div>
+  <p class="muted" id="cal-empty" hidden>No deadlines match that filter — clear a filter to see the full board.</p>
+  <p>Looking further ahead? The <a href="/posts/fully-funded-scholarships-landing-calendar-2027/">2027 landing calendar</a> lays out the whole season month by month, including the windows — like Türkiye Burslari, 10 January to 20 February — that recur each year and are confirmed on the official portal when each round is announced.</p>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap foot-in">
+    <p><strong>Scholarship Deadline Wire</strong> — dated, verified scholarship deadlines and application playbooks for Pakistani and South Asian students, from the Wire desk. An independent publication, not a government or university website. Every post carries its checked-on date and its official source; always confirm on the official portal before you apply.</p>
+    <p class="foot-links"><a href="/">Home</a> · <a href="/deadline-calendar/">Deadline Calendar</a> · <a href="/category/deadlines/">Deadlines</a> · <a href="/category/playbooks/">Playbooks</a> · <a href="/category/documents/">Documents</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="https://web.scholarpath.workers.dev" target="_blank" rel="noopener">ScholarPath</a></p>
+    <p class="foot-note">Facts checked on 5 December 2026. Deadlines and rules change — the official portal named in each post is the final word.</p>
+  </div>
+</footer>
+</body>
+</html>
+

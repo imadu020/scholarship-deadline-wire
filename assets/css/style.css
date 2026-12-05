@@ -57,4 +57,20 @@ ul.notes li{margin:.45em 0}
 .site-footer{border-top:3px solid var(--accent);margin-top:52px;padding:26px 0 34px;background:#fff}
 .foot-links a{font-weight:600}
 .foot-note{color:var(--muted);font-size:.9rem}
+.tbl-wrap{overflow-x:auto;margin:16px 0}
+.data-table{border-collapse:collapse;width:100%;min-width:560px}
+.data-table th{background:var(--accent);color:#fff;text-align:left;padding:10px 12px;font-size:.92rem}
+.data-table td{border:1px solid var(--line);padding:10px 12px;vertical-align:top}
+.data-table tbody tr:nth-child(even){background:var(--soft)}
+.count-badge{display:inline-block;font-weight:800;font-size:.85rem;border:2px solid var(--accent);color:var(--accent);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.count-badge.is-soon{background:var(--accent);color:#fff}
+.count-badge.is-today{background:var(--ink);border-color:var(--ink);color:#fff}
+.count-badge.is-closed{border-color:var(--muted);color:var(--muted)}
+.cal-controls{display:flex;gap:16px;flex-wrap:wrap;margin:14px 0 4px}
+.cal-controls label{font-weight:700}
+.cal-controls select{display:block;margin-top:5px;padding:9px 11px;font:inherit;border:2px solid var(--ink);border-radius:8px;background:#fff}
+.faq-list{display:grid;gap:14px;margin:16px 0}
+.faq-item{border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:8px;padding:12px 16px}
+.faq-item h3{margin:.2em 0 .3em;font-size:1.05rem}
+.faq-item p{margin:.2em 0}
 @media (max-width:640px){.hero h1{font-size:2rem}h1{font-size:1.8rem}.main-nav{margin-left:0}}
