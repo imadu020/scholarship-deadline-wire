@@ -696,6 +696,13 @@ def blog_schema():
             "publisher": {"@type": "Organization", "name": "Scholarship Deadline Wire", "url": BASE + "/"}}
     return f'<script type="application/ld+json">{json.dumps(data)}</script>\n'
 
+def website_schema():
+    data = {"@context": "https://schema.org", "@type": "WebSite",
+            "name": "Scholarship Deadline Wire", "url": BASE + "/",
+            "description": "Dated, verified scholarship deadlines and application playbooks for Pakistani and South Asian students.",
+            "publisher": {"@type": "Organization", "name": "Scholarship Deadline Wire", "url": BASE + "/"}}
+    return f'<script type="application/ld+json">{json.dumps(data)}</script>\n'
+
 def web_schema(name, desc, path):
     data = {"@context": "https://schema.org", "@type": "WebPage", "name": name,
             "description": desc, "url": BASE + path,
@@ -914,7 +921,7 @@ def page_home():
 {directory_section()}
 {footer()}
 """
-    extra = blog_schema() + faq_schema() + '<script src="/assets/js/search.js" defer></script>\n'
+    extra = blog_schema() + website_schema() + faq_schema() + '<script src="/assets/js/search.js" defer></script>\n'
     return head(title, desc, "/", extra) + body
 
 def page_post(p):
@@ -922,7 +929,7 @@ def page_post(p):
     desc = p["excerpt"]
     if len(desc) > 160: desc = desc[:157] + "..."
     others = "".join(post_card(o) for o in POSTS if o["slug"] != p["slug"] and o["category"] == p["category"]) or \
-             "".join(post_card(o) for o in POSTS if o["slug"] != p["slug"])[:0]
+             "".join(post_card(o) for o in [q for q in POSTS if q["slug"] != p["slug"]][:3])
     body = f"""{header(f'/category/{p["category"]}/')}
 <main>
 <article class="wrap article">
