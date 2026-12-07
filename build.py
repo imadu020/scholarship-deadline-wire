@@ -557,6 +557,9 @@ gtag('config', 'G-L6PQERF03J');
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="{ACCENT}">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/style.css">
 {extra}</head>
 """
@@ -676,8 +679,17 @@ def directory_section():
 """
 
 
+CLOSING_BAND = """<section class="closing-band"><div class="wrap">
+  <p class="eyebrow on-deep">Scholarship Deadline Wire</p>
+  <h2>Scholarship deadlines, verified and dated.</h2>
+  <p>Every closing date on this Wire is checked against its official portal before it is printed, and every post carries its checked-on date. Start with the nearest closings, then work the calendar.</p>
+  <a class="closing-cta" href="/deadline-calendar/">Open the deadline calendar</a>
+  <p class="fine">The Wire covers the programmes it tracks \u2014 not every scholarship on earth. Always confirm on the official portal before you apply.</p>
+</div></section>
+"""
+
 def footer():
-    return '<div class="ad-slot" data-slot="page-bottom"></div>\n' + related_sites() + f"""<footer class="site-footer">
+    return '<div class="ad-slot" data-slot="page-bottom"></div>\n' + related_sites() + CLOSING_BAND + f"""<footer class="site-footer">
   <div class="wrap foot-in">
     <p><strong>Scholarship Deadline Wire</strong> — dated, verified scholarship deadlines and application playbooks for Pakistani and South Asian students, from the Wire desk. An independent publication, not a government or university website. Every post carries its checked-on date and its official source; always confirm on the official portal before you apply.</p>
     <p class="foot-links"><a href="/">Home</a> · <a href="/deadline-calendar/">Deadline Calendar</a> · <a href="/category/deadlines/">Deadlines</a> · <a href="/category/playbooks/">Playbooks</a> · <a href="/category/documents/">Documents</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/#all-our-websites">All our websites</a> · <a href="https://web.scholarpath.workers.dev" target="_blank" rel="noopener">ScholarPath</a> · <a href="https://araplhn.org/4/b069326e7a1867bd5da851f0b3059a1c" target="_blank" rel="sponsored noopener">Sponsored</a></p>
@@ -919,6 +931,7 @@ def page_home():
   </div>
 </section>
 <section class="wrap search-box">
+  <p class="eyebrow">Search</p>
   <h2>Search the Wire</h2>
   <label class="search-label">Find a post
     <input type="search" id="wire-search" placeholder="Try: CSC, Hungary, attestation, professor…" autocomplete="off"></label>
@@ -926,18 +939,20 @@ def page_home():
   <p class="muted">Search runs in your browser over the Wire's post index — titles, excerpts and tags.</p>
 </section>
 <section class="wrap">
+  <p class="eyebrow">Latest posts</p>
   <h2>Latest from the Wire</h2>
   {cards}
 </section>
 {faq_html()}
-<section class="wrap">
+<section class="band-tint"><div class="wrap">
+  <p class="eyebrow">How it works</p>
   <h2>How the Wire works</h2>
   <div class="steps-grid">
     <div class="step"><span class="step-n">1</span><h3>We watch the portals</h3><p>HEC, the China Scholarship Council, the Commonwealth Scholarship Commission, Tempus and the other official portals — the places dates are actually published.</p></div>
     <div class="step"><span class="step-n">2</span><h3>We print the checked date</h3><p>Every post carries the date it was checked and a box linking the official source. If a detail cannot be verified, it does not go in the post.</p></div>
     <div class="step"><span class="step-n">3</span><h3>You apply officially</h3><p>We never file applications and never charge for anything. The Wire tells you when and what; the application itself happens on the official portal — and ScholarPath's tools help you prepare it.</p></div>
   </div>
-</section>
+</div></section>
 </main>
 {directory_section()}
 {footer()}
@@ -1188,6 +1203,40 @@ ul.notes li{margin:.45em 0}
 .ad-label{display:none;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#666;text-align:center;margin-bottom:6px}
 .ad-slot.filled .ad-label{display:block}
 @media (max-width:760px){.ad-slot.leader-slot{display:none}}
+
+/* === Design Elevation (kit) — #00693C as field; identity hex unchanged === */
+:root{--brand:#00693C;--brand-deep:#003D24;--brand-ink:#00512E;--tint-1:color-mix(in srgb,var(--brand) 7%,#fff);--tint-2:color-mix(in srgb,var(--brand) 14%,#fff);--line:color-mix(in srgb,var(--brand) 18%,#fff);--sh-1:0 1px 2px rgba(0,61,36,.06),0 10px 30px -12px rgba(0,61,36,.18);--sh-2:0 2px 4px rgba(0,61,36,.08),0 24px 48px -16px rgba(0,61,36,.28);--r-s:10px;--r-m:14px;--r-l:20px;--r-pill:999px;--s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:48px;--s6:64px}
+body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:16.5px}
+.wrap{max-width:1180px;padding:0 24px}
+h1{font-size:clamp(2rem,4vw,2.6rem);letter-spacing:-.025em;line-height:1.08}
+h2{font-size:clamp(1.7rem,3.2vw,2.4rem);letter-spacing:-.02em;line-height:1.15}
+.lede{font-size:1.2rem;line-height:1.55}
+.eyebrow{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--brand-ink);margin:0 0 10px}
+.eyebrow.on-deep{color:#9fd8bd}
+section.wrap,section.search-box{padding-top:clamp(40px,6vw,64px);padding-bottom:8px}
+.band-tint{background:var(--tint-1);padding:clamp(56px,9vw,88px) 0;margin-top:clamp(40px,6vw,64px)}
+.band-tint .wrap{padding-top:0;padding-bottom:0}
+.hero{background:linear-gradient(168deg,#00512E,var(--brand-deep) 62%,#002A18);padding:clamp(56px,8vw,88px) 0 0}
+.hero h1{font-size:clamp(2.5rem,5.2vw,3.9rem);line-height:1.05}
+.hero-kicker{font-size:12px;letter-spacing:.14em;color:#9fd8bd}
+.ticker{border:none;border-radius:var(--r-l);box-shadow:var(--sh-2);margin-bottom:-34px;position:relative;z-index:2}
+.post-card{border:1px solid var(--line);border-radius:var(--r-m);padding:24px;box-shadow:var(--sh-1)}
+.post-card:hover{border-color:var(--brand);box-shadow:var(--sh-2)}
+.related-card{border:1px solid var(--line);border-radius:var(--r-m);padding:20px;box-shadow:var(--sh-1)}
+.related-card:hover{border-color:var(--brand);box-shadow:var(--sh-2)}
+.step{border:1px solid var(--line);border-top:none;border-radius:var(--r-m);padding:24px;background:#fff;box-shadow:var(--sh-1)}
+.faq-item{border:1px solid var(--line);border-left:none;border-radius:var(--r-m);padding:18px 22px;background:#fff;box-shadow:var(--sh-1)}
+.save-btn{border-radius:var(--r-pill);padding:9px 18px;transition:all .18s}
+.save-btn:hover{transform:translateY(-1px)}
+.page-head{padding-top:0}
+.page-head-band{background:var(--tint-1);padding:clamp(36px,5vw,52px) 0 8px;margin-bottom:8px}
+.closing-band{background:linear-gradient(168deg,#00512E,var(--brand-deep) 65%,#002A18);color:#fff;padding:clamp(56px,9vw,88px) 0;margin-top:56px}
+.closing-band h2{color:#fff;margin:.1em 0 .35em}
+.closing-band p{color:#D9EFE3;max-width:760px}
+.closing-band .fine{color:#9fd8bd;font-size:.9rem}
+.closing-cta{display:inline-block;background:#fff;color:var(--brand-deep);font-weight:700;text-decoration:none;padding:13px 26px;border-radius:var(--r-pill);box-shadow:var(--sh-1);margin-top:10px}
+.closing-cta:hover{transform:translateY(-1px)}
+.site-footer{border-top:none;margin-top:0}
 """
 
 SEARCH_JS = """/* Scholarship Deadline Wire — client-side post search over the generated index. */
