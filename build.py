@@ -21,7 +21,7 @@ LOGO = ('<svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true">'
 
 NAV = [("/", "Home"), ("/deadline-calendar/", "Deadline Calendar"), ("/category/deadlines/", "Deadlines"),
        ("/category/playbooks/", "Playbooks"), ("/category/documents/", "Documents"),
-       ("/about/", "About")]
+       ("/saved/", "Saved"), ("/about/", "About")]
 
 CATEGORIES = {
     "deadlines": "Deadlines",
@@ -685,6 +685,7 @@ def footer():
   </div>
 </footer>
 <script src="/assets/js/ads.js" defer></script>
+<script src="/assets/js/saved.js" defer></script>
 </body>
 </html>
 """
@@ -718,13 +719,29 @@ def article_schema(p):
             "publisher": {"@type": "Organization", "name": "Scholarship Deadline Wire", "url": BASE + "/"}}
     return f'<script type="application/ld+json">{json.dumps(data)}</script>\n'
 
+def save_button(p):
+    import html as _html
+    return (f'<button class="save-btn" type="button" data-save-slug="{p["slug"]}" '
+            f'data-save-title="{_html.escape(p["title"], quote=True)}" '
+            f'data-save-url="/posts/{p["slug"]}/" '
+            f'data-save-category="{CATEGORIES[p["category"]]}" '
+            f'aria-pressed="false">Save</button>')
+
 def post_card(p):
     dl = f'<span class="card-deadline">Closes {p["deadline_label"].split("— ")[-1]}</span>' if p["deadline"] else ""
-    return (f'<a class="post-card" href="/posts/{p["slug"]}/">'
+    return (f'<div class="post-card">'
+            f'<a class="post-card-link" href="/posts/{p["slug"]}/">'
             f'<span class="card-cat">{CATEGORIES[p["category"]]}</span>'
             f'<span class="card-title">{p["title"]}</span>'
             f'<span class="card-excerpt">{p["excerpt"]}</span>{dl}'
-            f'<span class="card-go">Read the post →</span></a>')
+            f'<span class="card-go">Read the post →</span></a>'
+            f'{save_button(p)}</div>')
+
+def cards_grid(posts, with_ad=False):
+    cards = [post_card(p) for p in posts]
+    if with_ad and len(cards) > 3:
+        cards.insert(3, '<div class="ad-slot in-flow-slot" data-slot="in-content"></div>')
+    return f'<div class="post-grid">{"".join(cards)}</div>'
 
 def blocks_html(p):
     out = []
@@ -742,6 +759,8 @@ def blocks_html(p):
             out.append(f'<div class="tbl-wrap"><table class="data-table"><thead><tr>{th}</tr></thead><tbody>{trs}</tbody></table></div>')
         elif kind == "sp":
             out.append(f'<div class="sp-box"><p>{val}</p></div>')
+    if len(out) > 2:
+        out.insert(2, '<div class="ad-slot" data-slot="in-content"></div>')
     return "\n  ".join(out)
 
 def source_box(p):
@@ -883,7 +902,7 @@ def page_home():
     ticker = "".join(
         f'<a class="ticker-item" href="/posts/{p["slug"]}/"><span class="ticker-date">{p["deadline_label"]}</span></a>'
         for p in TICKER)
-    cards = "".join(post_card(p) for p in POSTS)
+    cards = cards_grid(POSTS, with_ad=True)
     body = f"""{header("/")}
 <main>
 <section class="hero">
@@ -891,6 +910,8 @@ def page_home():
     <p class="hero-kicker">From the Wire desk · every date checked against its official portal</p>
     <h1>Scholarship deadlines, <span class="hl">verified and dated.</span></h1>
     <p class="lede">Scholarship Deadline Wire tracks the closing dates that matter to Pakistani and South Asian students — and checks every one against the official portal before printing it. No rumours, no recycled dates from last year's cycle, no fake countdown timers. When a date moves, the move is the news.</p>
+    <p class="hero-free">{len(POSTS)} in-depth posts · free to read · no sign-up</p>
+    <p class="hero-note">The Wire covers the programmes it tracks — not every scholarship on earth.</p>
   </div>
   <div class="wrap ticker" aria-label="Nearest deadlines">
     <div class="ticker-head"><span>DEADLINE TICKER</span><span>Nearest closings</span></div>
@@ -906,7 +927,7 @@ def page_home():
 </section>
 <section class="wrap">
   <h2>Latest from the Wire</h2>
-  <div class="post-grid">{cards}</div>
+  {cards}
 </section>
 {faq_html()}
 <section class="wrap">
@@ -928,21 +949,23 @@ def page_post(p):
     title = f'{p["title"]} | Scholarship Deadline Wire'
     desc = p["excerpt"]
     if len(desc) > 160: desc = desc[:157] + "..."
-    others = "".join(post_card(o) for o in POSTS if o["slug"] != p["slug"] and o["category"] == p["category"]) or \
-             "".join(post_card(o) for o in [q for q in POSTS if q["slug"] != p["slug"]][:3])
+    _rel = [o for o in POSTS if o["slug"] != p["slug"] and o["category"] == p["category"]] or \
+           [q for q in POSTS if q["slug"] != p["slug"]][:3]
+    others = cards_grid(_rel)
     body = f"""{header(f'/category/{p["category"]}/')}
 <main>
 <article class="wrap article">
   <p class="crumb"><a href="/">Home</a> / <a href="/category/{p['category']}/">{CATEGORIES[p['category']]}</a></p>
   <h1>{p["title"]}</h1>
   <p class="checked-line">Checked on {CHECKED_LONG} · Source: {p["source_name"]}</p>
+  <p class="article-save">{save_button(p)}</p>
   {source_box(p)}
   {blocks_html(p)}
   <p class="tags-line">Filed under: {", ".join(p["tags"])}</p>
 </article>
 <section class="wrap">
   <h2>More in {CATEGORIES[p['category']]}</h2>
-  <div class="post-grid">{others}</div>
+  {others}
 </section>
 </main>
 {footer()}
@@ -952,7 +975,7 @@ def page_post(p):
 def page_category(slug):
     name = CATEGORIES[slug]
     posts = [p for p in POSTS if p["category"] == slug]
-    cards = "".join(post_card(p) for p in posts)
+    cards = cards_grid(posts, with_ad=True)
     intros = {
         "deadlines": "Confirmed closing dates, each checked against its official portal and printed with its checked-on date. When a date moves, the move is the news.",
         "playbooks": "The working methods behind successful applications — how routes, letters and calendars actually fit together, from the Wire desk.",
@@ -968,12 +991,30 @@ def page_category(slug):
   <p class="lede">{intros[slug]}</p>
 </section>
 <section class="wrap">
-  <div class="post-grid">{cards}</div>
+  {cards}
 </section>
 </main>
 {footer()}
 """
     return head(title, desc, f"/category/{slug}/", web_schema(title, desc, f"/category/{slug}/")) + body
+
+def page_saved():
+    title = "Saved articles — Scholarship Deadline Wire"
+    desc = "Articles you saved on this device, kept in your browser only — no account, no sign-up."
+    body = f"""{header("/saved/")}
+<main>
+<section class="wrap page-head">
+  <h1>Saved articles</h1>
+  <p class="lede">Articles you save are kept on this device only, in your browser — no account and nothing is sent anywhere. They stay here until you remove them or clear your browser data.</p>
+</section>
+<section class="wrap">
+  <p class="muted" id="saved-empty">You haven't saved anything yet — tap Save on any post.</p>
+  <div id="saved-list" class="post-grid"></div>
+</section>
+</main>
+{footer()}
+"""
+    return head(title, desc, "/saved/", web_schema(title, desc, "/saved/")) + body
 
 def page_about():
     title = "About — Scholarship Deadline Wire"
@@ -1011,7 +1052,7 @@ def page_privacy():
 </section>
 <section class="wrap">
   <h2>The short version</h2>
-  <p>Scholarship Deadline Wire has no accounts, no application forms and no comments. The post search runs entirely in your browser — what you type is never stored or sent anywhere.</p>
+  <p>Scholarship Deadline Wire has no accounts, no application forms and no comments. The post search runs entirely in your browser — what you type is never stored or sent anywhere. Articles you save with the Save button are stored only in your own browser on this device (localStorage) — they are never sent to us or anyone else, and you can remove them any time from the <a href="/saved/">Saved page</a>.</p>
   <h2>What we do not collect</h2>
   <ul class="notes">
     <li>No names, email addresses, documents or application details — the site never asks for them.</li>
@@ -1076,8 +1117,17 @@ p{margin:.5em 0}
 .ticker-item{display:block;padding:12px 16px;text-decoration:none;border-top:1px solid var(--line);font-weight:700}
 .ticker-item:hover{background:var(--soft)}
 .post-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px;margin:18px 0 8px}
-.post-card{display:flex;flex-direction:column;gap:7px;border:2px solid var(--ink);border-radius:12px;padding:18px;text-decoration:none;background:#fff}
+.post-card{display:flex;flex-direction:column;gap:7px;border:2px solid var(--ink);border-radius:12px;padding:18px;background:#fff}
 .post-card:hover{border-color:var(--accent);box-shadow:0 4px 0 var(--accent)}
+.post-card-link{display:flex;flex-direction:column;gap:7px;text-decoration:none;flex:1}
+.save-btn{align-self:flex-start;margin-top:10px;font:inherit;font-size:.88rem;font-weight:700;padding:7px 14px;border:2px solid var(--accent);border-radius:999px;background:#fff;color:var(--accent);cursor:pointer}
+.save-btn:hover{background:var(--soft)}
+.save-btn.is-saved{background:var(--accent);color:#fff}
+.article-save{margin:10px 0 4px}
+.article-save .save-btn{margin-top:0}
+.hero-free{font-weight:800;font-size:1.05rem;color:#9fd8bd;margin-top:14px}
+.hero-note{color:#ccc;font-size:.95rem}
+.post-grid .ad-slot.in-flow-slot{grid-column:1/-1;margin:0 auto}
 .card-cat{font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
 .card-title{font-size:1.12rem;font-weight:800;line-height:1.3}
 .card-excerpt{color:#333;font-size:.95rem}
@@ -1147,11 +1197,13 @@ SEARCH_JS = """/* Scholarship Deadline Wire — client-side post search over the
   var posts=[];
   fetch('/assets/js/search-index.json').then(function(r){return r.json();}).then(function(d){posts=d;}).catch(function(){});
   function card(p){
-    return '<a class="post-card" href="/posts/'+p.slug+'/">'+
+    var t=p.title.replace(/&/g,'&amp;').replace(/"/g,'&quot;');
+    return '<div class="post-card"><a class="post-card-link" href="/posts/'+p.slug+'/">'+
       '<span class="card-cat">'+p.category+'</span>'+
       '<span class="card-title">'+p.title+'</span>'+
       '<span class="card-excerpt">'+p.excerpt+'</span>'+
-      '<span class="card-go">Read the post \\u2192</span></a>';
+      '<span class="card-go">Read the post \\u2192</span></a>'+
+      '<button class="save-btn" type="button" data-save-slug="'+p.slug+'" data-save-title="'+t+'" data-save-url="/posts/'+p.slug+'/" data-save-category="'+p.category+'" aria-pressed="false">Save</button></div>';
   }
   input.addEventListener('input',function(){
     var q=input.value.trim().toLowerCase();
@@ -1187,6 +1239,7 @@ def main():
         emit(f'posts/{p["slug"]}/index.html', page_post(p), f'/posts/{p["slug"]}/')
     for slug in CATEGORIES:
         emit(f"category/{slug}/index.html", page_category(slug), f"/category/{slug}/")
+    emit("saved/index.html", page_saved(), "/saved/")
     emit("about/index.html", page_about(), "/about/")
     emit("privacy/index.html", page_privacy(), "/privacy/")
     write("404.html", page_404())
