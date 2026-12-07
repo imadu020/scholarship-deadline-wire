@@ -15,10 +15,6 @@ INDEXNOW_KEY = "6515cdd5e23e92ff4ef1e79a3f29c312"
 ACCENT = "#00693C"
 SCHOLARPATH = "https://web.scholarpath.workers.dev"
 
-LOGO = ('<svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true">'
-        '<path d="M10 14 L22 50 L32 22 L42 50 L54 14" stroke="#fff" stroke-width="7" '
-        'fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>')
-
 NAV = [("/", "Home"), ("/deadline-calendar/", "Deadline Calendar"), ("/category/deadlines/", "Deadlines"),
        ("/category/playbooks/", "Playbooks"), ("/category/documents/", "Documents"),
        ("/saved/", "Saved"), ("/about/", "About")]
@@ -556,7 +552,13 @@ gtag('config', 'G-L6PQERF03J');
 <meta property="og:image" content="{BASE}/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="{ACCENT}">
+<link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -570,7 +572,7 @@ def header(current):
     return f"""<body>
 <header class="site-header">
   <div class="wrap header-in">
-    <a class="logo" href="/"><span class="logo-mark">{LOGO}</span>Scholarship Deadline Wire</a>
+    <a class="logo" href="/"><img class="logo-img" src="/logo.svg" alt="" width="34" height="34">Scholarship Deadline Wire</a>
     <nav class="main-nav" aria-label="Main">{links}</nav>
   </div>
 </header>
@@ -1117,7 +1119,7 @@ p{margin:.5em 0}
 .site-header{border-bottom:3px solid var(--accent);background:#fff;position:sticky;top:0;z-index:20}
 .header-in{display:flex;align-items:center;gap:22px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
 .logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:1.18rem;text-decoration:none}
-.logo-mark{display:inline-flex;background:var(--accent);border-radius:7px;padding:5px}
+.logo-img{display:block;width:34px;height:34px;border-radius:8px}
 .main-nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
 .main-nav a{text-decoration:none;padding:7px 11px;border-radius:7px;font-weight:600;font-size:.95rem}
 .main-nav a:hover{background:var(--soft)}
@@ -1266,9 +1268,27 @@ SEARCH_JS = """/* Scholarship Deadline Wire — client-side post search over the
 """
 
 FAVICON = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'
-           '<rect width="64" height="64" rx="12" fill="#00693C"/>'
-           '<path d="M10 14 L22 50 L32 22 L42 50 L54 14" stroke="#fff" stroke-width="7" '
-           'fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+           '<rect width="64" height="64" rx="14" fill="#00693C"/>'
+           '<rect x="13" y="16" width="38" height="37" rx="5" fill="#fff"/>'
+           '<path d="M13 21a5 5 0 0 1 5-5h28a5 5 0 0 1 5 5v6H13z" fill="#00693C"/>'
+           '<rect x="21" y="10" width="5" height="12" rx="2.5" fill="#fff"/>'
+           '<rect x="38" y="10" width="5" height="12" rx="2.5" fill="#fff"/>'
+           '<circle cx="32" cy="40" r="10" fill="#00693C"/>'
+           '<path d="M32 33.5V40l4.5 2.7" stroke="#fff" stroke-width="3" fill="none" '
+           'stroke-linecap="round" stroke-linejoin="round"/></svg>')
+
+MANIFEST = json.dumps({
+    "name": "Scholarship Deadline Wire",
+    "short_name": "Deadline Wire",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#ffffff",
+    "theme_color": ACCENT,
+    "icons": [
+        {"src": "/icon-192.png", "sizes": "192x192", "type": "image/png"},
+        {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    ],
+}, indent=1)
 
 # ---------------------------------------------------------------- main
 def write(path, content):
@@ -1299,6 +1319,8 @@ def main():
               "tags": p["tags"], "category": CATEGORIES[p["category"]]} for p in POSTS]
     write("assets/js/search-index.json", json.dumps(index, indent=1))
     write("favicon.svg", FAVICON)
+    write("logo.svg", FAVICON)
+    write("manifest.webmanifest", MANIFEST)
     items = "".join(f'  <url><loc>{BASE}{u}</loc><lastmod>2026-12-05</lastmod></url>\n' for u in urls)
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + items + "</urlset>\n")
     write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")
