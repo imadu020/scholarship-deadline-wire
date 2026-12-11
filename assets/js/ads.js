@@ -1,11 +1,12 @@
 /* Scholarship Deadline Wire — ad loader. Adsterra wired 5 Dec 2026 (site 6255162).
    page-top = 728x90 banner · page-bottom = 300x250 banner + Native banner
-   (below content). Empty slots remove themselves — nothing shows. */
+   (below content). Empty slots remove themselves — nothing shows.
+   Per-placement invoke keys wired 11 Dec 2026 (9 Dec harvest 32674800/02/03): Native key was wrongly reused for banners before. */
 window.ADS_CONFIG = {
   slots: {
-    "page-top": "<script>atOptions={'key':'075359a3a6f18f3fbacd23f1e675d827','format':'iframe','height':90,'width':728,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/075359a3a6f18f3fbacd23f1e675d827/invoke.js\"></script>",
-    "page-bottom": "<script>atOptions={'key':'075359a3a6f18f3fbacd23f1e675d827','format':'iframe','height':250,'width':300,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/075359a3a6f18f3fbacd23f1e675d827/invoke.js\"></script><script async fetchpriority=\"high\" data-cfasync=\"false\" src=\"https://bauval.org/21/075359a3a6f18f3fbacd23f1e675d827/invoke.js\"></script><div id=\"container-075359a3a6f18f3fbacd23f1e675d827\"></div>",
-    "in-content": "<script>atOptions={'key':'075359a3a6f18f3fbacd23f1e675d827','format':'iframe','height':250,'width':300,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/075359a3a6f18f3fbacd23f1e675d827/invoke.js\"></script>"
+    "page-top": "<script>atOptions={'key':'c8e393f535379c9951c62aec26344c98','format':'iframe','height':90,'width':728,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/c8e393f535379c9951c62aec26344c98/invoke.js\"></script>",
+    "page-bottom": "<script>atOptions={'key':'c55b44a4f03809a250d61da3aec609fc','format':'iframe','height':250,'width':300,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/c55b44a4f03809a250d61da3aec609fc/invoke.js\"></script><script async fetchpriority=\"high\" data-cfasync=\"false\" src=\"https://bauval.org/21/075359a3a6f18f3fbacd23f1e675d827/invoke.js\"></script><div id=\"container-075359a3a6f18f3fbacd23f1e675d827\"></div>",
+    "in-content": "<script>atOptions={'key':'c55b44a4f03809a250d61da3aec609fc','format':'iframe','height':250,'width':300,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/c55b44a4f03809a250d61da3aec609fc/invoke.js\"></script>"
   }
 };
 (function () {

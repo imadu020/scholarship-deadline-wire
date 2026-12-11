@@ -6,6 +6,7 @@ Every post carries a checked-on date and an official-source box. Facts only from
 official portals (HEC, CSC, programme sites); anything unverified is left out.
 Host (planned): scholarship-deadline-wire.pages.dev"""
 import json, os
+from datetime import date as _date
 
 BASE = "https://scholarship-deadline-wire.pages.dev"
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -69,7 +70,7 @@ POSTS = [
   date="2026-12-04",
   deadline="2026-12-08",
   deadline_label="Commonwealth Shared Scholarships — closes 8 Dec 2026, 16:00 GMT",
-  excerpt="Four days left. Commonwealth Shared Scholarships close at 16:00 GMT on 8 December 2026 — 9:00 pm in Pakistan. This is a narrow, specific award; here is the honest test of whether it is yours.",
+  excerpt="Closed 8 December 2026. Commonwealth Shared Scholarships shut at 16:00 GMT that day — what it means now, and the January deadlines to turn to.",
   tags=["Commonwealth", "UK", "masters", "deadline"],
   source_name="Commonwealth Scholarship Commission in the UK — Commonwealth Shared Scholarships",
   source_url="https://cscuk.fcdo.gov.uk/scholarships/commonwealth-shared-scholarships-applications/",
@@ -217,7 +218,7 @@ POSTS += [
   blocks=[
    ("p", "Scholarship seasons are lost in two ways: missing a deadline you never knew about, and meeting a deadline with documents that were started too late. This calendar exists to prevent both. It lays out the 2027 cycle for Pakistani and South Asian students the way the Wire desk watches it — the confirmed, dated closings first and in detail, then the recurring annual windows that a prepared student should be ready for, clearly labelled as windows to confirm on the official portal rather than as fixed dates. Keep it open next to your documents folder all year."),
    ("h2", "December 2026 — the season is already running"),
-   ("p", "<strong>Commonwealth Shared Scholarships close 8 December 2026 at 16:00 GMT</strong> (9:00 pm in Pakistan) — taught master's courses at participating UK universities, for candidates who meet the degree standard and genuinely cannot fund UK study themselves. This is the first hard wall of the season, and it arrives before most students have finished their autumn exams. The lesson the Wire draws from it every year: the cycle does not start in January. It started in November, when this call opened — and the applicants submitting calmly this week are the ones who treated November as a working month."),
+   ("p", "<strong>Commonwealth Shared Scholarships closed 8 December 2026 at 16:00 GMT</strong> (9:00 pm in Pakistan) — taught master's courses at participating UK universities, for candidates who meet the degree standard and genuinely cannot fund UK study themselves. That was the first hard wall of the season, and it arrived before most students had finished their autumn exams. The lesson the Wire draws from it every year: the cycle does not start in January. It started in November, when this call opened — and the applicants submitting calmly this week are the ones who treated November as a working month."),
    ("h2", "January 2027 — the double wall"),
    ("p", "Two of the largest fully funded routes for Pakistanis close ten days apart. <strong>CSC via HEC closes 5 January 2027 at 4:00 pm PKT</strong>: 61 Chinese Government Scholarship seats across bachelor's, master's and PhD, two portals (HEC and campuschina.org, Type A, agency number 5861), and a HAT or USAT score of at least 50 out of 100 standing behind the file. <strong>Stipendium Hungaricum closes 15 January 2027 at 2:00 pm CET</strong>: Hungary's flagship programme, again two halves — the Tempus application system and, for Pakistanis, the HEC portal as Sending Partner, with the same HAT/USAT floor. A student applying to both — and many should — is really running one document set through two competitions, which is why December is for gathering and attesting, not for writing first drafts."),
    ("h2", "Late January to February 2027 — Türkiye's short window"),
@@ -246,7 +247,7 @@ POSTS += [
   date="2026-12-04",
   deadline="2026-12-08",
   deadline_label="Commonwealth Shared Scholarships — closes 8 Dec 2026, 16:00 GMT",
-  excerpt="The Wire re-checked the CSC page today: Commonwealth Shared closes at 16:00 GMT on Tuesday 8 December 2026 — 9:00 pm in Pakistan. What must be inside the system before it shuts, and what students forget.",
+  excerpt="Closed 8 December 2026. The final-72-hours checklist, kept as the record of what had to be inside CSC Central before the 16:00 GMT shut.",
   tags=["Commonwealth", "UK", "masters", "deadline", "checklist"],
   source_name="Commonwealth Scholarship Commission in the UK — Commonwealth Shared Scholarships",
   source_url="https://cscuk.fcdo.gov.uk/scholarships/commonwealth-shared-scholarships-applications/",
@@ -460,7 +461,7 @@ POSTS += [
    ("h2", "Türkiye Burslari — percentages, published plainly"),
    ("p", "Türkiye Scholarships is the one January-season programme that publishes a hard academic floor, and it publishes it in <strong>percentages, not CGPA</strong>: minimum academic achievement of <strong>70% for bachelor's applicants, 75% for master's and PhD applicants, and 90% for health sciences</strong>. Two cautions follow. First, read the percentage on your own transcript or marks sheet — do not convert your CGPA with a formula you found on a forum and then rule yourself in or out on the result; where a conversion is needed, it is the one your university or HEC applies. Second, if your percentage clears the floor, you pass the screen — selection after that is competitive, but the floor itself does not rise because other applicants are stronger. The window runs 10 January to 20 February, so the check takes five minutes and should happen this week."),
    ("h2", "The door that does narrow: Commonwealth Shared"),
-   ("p", "Honesty requires naming the exception. Commonwealth Shared Scholarships require, by September 2027, a first degree of at least <strong>upper second class (2:1) standard</strong> — or a second-class degree plus a relevant postgraduate qualification — and the Commission states it cannot substitute work experience for that requirement. A CGPA in the low 3s may or may not equate to that standard depending on your university's grading; what the Wire can say plainly is that this is a published grade standard, checked as eligibility, and a candidate whose degree clearly falls below it should spend their December on the January routes above rather than on a file that fails its first screen. Note also that this cycle's Commonwealth Shared deadline is 8 December 2026 — days away — which settles the question for most readers this year in any case."),
+   ("p", "Honesty requires naming the exception. Commonwealth Shared Scholarships require, by September 2027, a first degree of at least <strong>upper second class (2:1) standard</strong> — or a second-class degree plus a relevant postgraduate qualification — and the Commission states it cannot substitute work experience for that requirement. A CGPA in the low 3s may or may not equate to that standard depending on your university's grading; what the Wire can say plainly is that this is a published grade standard, checked as eligibility, and a candidate whose degree clearly falls below it should spend their December on the January routes above rather than on a file that fails its first screen. Note also that this cycle's Commonwealth Shared deadline was 8 December 2026 — now closed — which settles the question for most readers this year in any case."),
    ("h2", "Merit competitions and the professor route"),
    ("p", "Two more routes judge the whole record rather than a single number. <strong>Politecnico di Milano's merit scholarships</strong> are decided by an appointed Commission from among admitted students — your admission record, taken together, is the case. And under <strong>CSC Type B</strong>, the single university application is built around a supervisor's acceptance: a professor who has read your research proposal and agreed to supervise you is evidence about your ability that sits alongside the transcript, which is exactly why the Wire's acceptance-letter playbook matters more for a 3.0–3.5 PhD candidate than for anyone else. Research fit, a credible proposal and a named supervisor are the currencies these routes trade in."),
    ("h2", "The working plan for a 3.0–3.5 candidate"),
@@ -517,13 +518,32 @@ DEADLINE_META = {
 POST = {p["slug"]: p for p in POSTS}
 
 # nearest deadlines for the home ticker (sorted by date)
-TICKER = sorted([p for p in POSTS if p["deadline"]], key=lambda p: p["deadline"])[:3]
+TICKER = sorted([p for p in POSTS if p["deadline"] and p["deadline"] >= _date.today().isoformat()], key=lambda p: p["deadline"])[:3]
 
 # ---------------------------------------------------------------- templates
 def esc(s):
     return s.replace("&", "&amp;")
 
+# --- 11 Dec 2026 review: SEO titles (<=60) + description range guard ---
+SEO_TITLES_11DEC = {'/': 'Scholarship Deadline Wire — Verified Deadlines', '/posts/cgpa-3-0-to-3-5-fully-funded-routes-still-open/': 'CGPA 3.0–3.5: Fully Funded Routes Still Open', '/posts/commonwealth-shared-closing-8-december-2026-who-should-still-apply/': 'Commonwealth Shared Closed 8 Dec 2026: What Next', '/posts/commonwealth-shared-final-72-hours-checklist/': 'Commonwealth Shared Final Checklist (Closed 8 Dec)', '/posts/csc-via-hec-closing-5-january-2027-last-week-checklist/': 'CSC via HEC Closes 5 Jan 2027: Checklist', '/posts/csc-via-hec-two-portal-trap-both-portals-5-january-2027/': 'CSC via HEC: The Two-Portal Trap Explained', '/posts/fully-funded-scholarships-landing-calendar-2027/': 'Fully Funded Scholarships Calendar 2027', '/posts/gates-cambridge-december-round-8-december-2026-who-applies/': 'Gates Cambridge: 8 Dec or 6 Jan Deadline?', '/posts/hec-attestation-step-by-step-fees-and-timing/': 'HEC Attestation: Steps, Fees and Timing', '/posts/politecnico-di-milano-merit-scholarships-closing-15-december-2026/': 'Politecnico di Milano Scholarships Close 15 Dec', '/posts/professor-acceptance-letter-csc-type-b-email-that-works/': 'CSC Type B Acceptance Letter: Email That Works', '/posts/rejected-last-cycle-five-fixable-reasons/': 'Rejected Last Cycle? 5 Fixable Reasons', '/posts/scholarship-age-limits-by-programme-one-table/': 'Scholarship Age Limits by Programme', '/posts/stipendium-hungaricum-15-january-2027-hec-route-vs-direct-route/': 'Stipendium Hungaricum 15 Jan 2027: HEC Route'}
+SEO_DESCS_11DEC = {'/posts/commonwealth-shared-closing-8-december-2026-who-should-still-apply/': 'Commonwealth Shared Scholarships closed at 16:00 GMT on 8 December 2026. What that means now, and the January deadlines worth your file instead.', '/posts/commonwealth-shared-final-72-hours-checklist/': 'Commonwealth Shared closed on 8 December 2026. This final checklist is kept as the record of what had to be inside CSC Central before it shut.', '/posts/gates-cambridge-december-round-8-december-2026-who-applies/': 'Gates Cambridge December-round courses closed 8 December 2026; other courses close 6 January 2027. How to find which date is yours, in full.'}
+SEO_PAD_11DEC = ' Checked against official portals, with the checked-on date printed on the page.'
+def _seo_fix_11dec(title, desc, path):
+    title = SEO_TITLES_11DEC.get(path, title)
+    desc = SEO_DESCS_11DEC.get(path, desc)
+    desc = desc.replace("...", ".").strip()
+    if len(desc) > 160:
+        cut = desc[:158]
+        desc = cut[:cut.rfind(" ")].rstrip(" ,;:") + "."
+    while len(desc) < 140:
+        desc = desc.rstrip(".") + "." + SEO_PAD_11DEC
+        if len(desc) > 160:
+            cut = desc[:158]; desc = cut[:cut.rfind(" ")].rstrip(" ,;:") + "."
+            break
+    return title, desc
+
 def head(title, desc, path, extra="", noindex=False):
+    title, desc = _seo_fix_11dec(title, desc, path)
     robots = "noindex, follow" if noindex else "index, follow"
     canon = "" if noindex else f'<link rel="canonical" href="{BASE}{path}">'
     return f"""<!DOCTYPE html>
@@ -694,7 +714,7 @@ def footer():
     return '<div class="ad-slot" data-slot="page-bottom"></div>\n' + related_sites() + CLOSING_BAND + f"""<footer class="site-footer">
   <div class="wrap foot-in">
     <p><strong>Scholarship Deadline Wire</strong> — dated, verified scholarship deadlines and application playbooks for Pakistani and South Asian students, from the Wire desk. An independent publication, not a government or university website. Every post carries its checked-on date and its official source; always confirm on the official portal before you apply.</p>
-    <p class="foot-links"><a href="/">Home</a> · <a href="/deadline-calendar/">Deadline Calendar</a> · <a href="/category/deadlines/">Deadlines</a> · <a href="/category/playbooks/">Playbooks</a> · <a href="/category/documents/">Documents</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/#all-our-websites">All our websites</a> · <a href="https://web.scholarpath.workers.dev" target="_blank" rel="noopener">ScholarPath</a> · <a href="https://araplhn.org/4/b069326e7a1867bd5da851f0b3059a1c" target="_blank" rel="sponsored noopener">Sponsored</a></p>
+    <p class="foot-links"><a href="/">Home</a> · <a href="/deadline-calendar/">Deadline Calendar</a> · <a href="/category/deadlines/">Deadlines</a> · <a href="/category/playbooks/">Playbooks</a> · <a href="/category/documents/">Documents</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/#all-our-websites">All our websites</a> · <a href="https://web.scholarpath.workers.dev" target="_blank" rel="noopener">ScholarPath</a></p>
     <p class="foot-note">Facts checked on {CHECKED_LONG}. Deadlines and rules change — the official portal named in each post is the final word.</p>
   </div>
 </footer>
@@ -724,10 +744,23 @@ def web_schema(name, desc, path):
             "isPartOf": {"@type": "WebSite", "name": "Scholarship Deadline Wire", "url": BASE + "/"}}
     return f'<script type="application/ld+json">{json.dumps(data)}</script>\n'
 
+UPDATED_11DEC = {
+ "commonwealth-shared-closing-8-december-2026-who-should-still-apply":
+  "<strong>Update, 11 December 2026: this deadline has closed.</strong> Commonwealth Shared Scholarships shut at 16:00 GMT on 8 December 2026. The post below is kept as published for the record — if you missed it, turn to CSC via HEC (closes 5 January 2027) and Stipendium Hungaricum (15 January 2027) instead.",
+ "commonwealth-shared-final-72-hours-checklist":
+  "<strong>Update, 11 December 2026: this deadline has closed.</strong> The final 72 hours ended at 16:00 GMT on 8 December 2026. This checklist stays as the record of a correct finish — and as next cycle's preparation list.",
+ "gates-cambridge-december-round-8-december-2026-who-applies":
+  "<strong>Update, 11 December 2026: the December round has closed.</strong> Courses with an 8 December 2026 funding deadline are shut; courses in the 6 January 2027 round are still open. Check your exact course in the Course Directory today.",
+ "fully-funded-scholarships-landing-calendar-2027":
+  "<strong>Update, 11 December 2026:</strong> the Commonwealth Shared closing below (8 December) has passed. The next hard walls are Politecnico di Milano (15 December 2026), CSC via HEC (5 January 2027) and Stipendium Hungaricum (15 January 2027).",
+ "cgpa-3-0-to-3-5-fully-funded-routes-still-open":
+  "<strong>Update, 11 December 2026:</strong> Commonwealth Shared (mentioned below) closed on 8 December 2026. The January routes in this post — CSC via HEC and Stipendium Hungaricum — are still open.",
+}
+
 def article_schema(p):
     data = {"@context": "https://schema.org", "@type": "Article",
             "headline": p["title"], "description": p["excerpt"],
-            "datePublished": p["date"], "dateModified": p["date"],
+            "datePublished": p["date"], "dateModified": ("2026-12-11" if p["slug"] in UPDATED_11DEC else p["date"]),
             "mainEntityOfPage": BASE + f'/posts/{p["slug"]}/',
             "author": {"@type": "Organization", "name": "The Wire desk — Scholarship Deadline Wire"},
             "publisher": {"@type": "Organization", "name": "Scholarship Deadline Wire", "url": BASE + "/"}}
@@ -742,7 +775,8 @@ def save_button(p):
             f'aria-pressed="false">Save</button>')
 
 def post_card(p):
-    dl = f'<span class="card-deadline">Closes {p["deadline_label"].split("— ")[-1]}</span>' if p["deadline"] else ""
+    _verb = "Closed" if p["deadline"] and p["deadline"] < _date.today().isoformat() else "Closes"
+    dl = f'<span class="card-deadline">{_verb} {p["deadline_label"].split("— ")[-1].replace("closes ","")}</span>' if p["deadline"] else ""
     return (f'<div class="post-card">'
             f'<a class="post-card-link" href="/posts/{p["slug"]}/">'
             f'<span class="card-cat">{CATEGORIES[p["category"]]}</span>'
@@ -790,7 +824,7 @@ FAQS = [
  ("When does Stipendium Hungaricum close, and how do Pakistanis apply?",
   "Stipendium Hungaricum closes on 15 January 2027 at 2:00 pm CET (6:00 pm in Pakistan). Pakistani applicants must complete two halves: the Tempus application system and the HEC scholarship portal, because HEC is Pakistan's Sending Partner for the programme."),
  ("When do Commonwealth Shared Scholarships close?",
-  "Commonwealth Shared Scholarships for 2027/28 close at 16:00 GMT on 8 December 2026 — 9:00 pm Pakistan time. Applications go through CSC Central, and a separate application to the university for the approved course is also required."),
+  "Commonwealth Shared Scholarships for 2027/28 closed at 16:00 GMT on 8 December 2026 — 9:00 pm Pakistan time. The next cycle is the one to prepare for; meanwhile CSC via HEC (5 January 2027) and Stipendium Hungaricum (15 January 2027) are still open."),
  ("How much does HEC attestation cost and how long does it take?",
   "HEC's degree attestation page listed a flat fee of Rs 3,000 per document when checked on 5 December 2026 — a degree and its transcript are two documents. The full cycle takes roughly 10 to 15 working days, so start four to six weeks before the deadline that needs the documents."),
  ("When is the Türkiye Burslari application window?",
@@ -975,6 +1009,7 @@ def page_post(p):
   <p class="crumb"><a href="/">Home</a> / <a href="/category/{p['category']}/">{CATEGORIES[p['category']]}</a></p>
   <h1>{p["title"]}</h1>
   <p class="checked-line">Checked on {CHECKED_LONG} · Source: {p["source_name"]}</p>
+  {("<aside class=\"source-box\"><p>"+UPDATED_11DEC[p["slug"]]+"</p></aside>") if p["slug"] in UPDATED_11DEC else ""}
   <p class="article-save">{save_button(p)}</p>
   {source_box(p)}
   {blocks_html(p)}
