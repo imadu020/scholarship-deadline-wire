@@ -611,8 +611,8 @@ gtag('config', 'G-L6PQERF03J');
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/style.css?v=20261216b7">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css?v=rounded18">
 {_crumb_schema(path, title) if not noindex else ""}{extra}</head>
 """
 
@@ -1456,7 +1456,7 @@ def main():
     emit("about/index.html", page_about(), "/about/")
     emit("privacy/index.html", page_privacy(), "/privacy/")
     write("404.html", page_404())
-    write("assets/css/style.css", CSS)
+    write("assets/css/style.css?v=rounded18", CSS)
     write("assets/js/search.js", SEARCH_JS)
     write("assets/js/calendar.js", CALENDAR_JS)
     index = [{"slug": p["slug"], "title": p["title"], "excerpt": p["excerpt"],
