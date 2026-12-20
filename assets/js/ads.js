@@ -1,11 +1,8 @@
-/* Adsterra — existing keys only, split/remapped 16 Dec batch7a:
-   Native near tool/content, 300x250 mid + end, 728 leader below
-   hero/content (never above it, never loaded on phones). */
+/* Adsterra — exactly one Native slot per page (ChatGPT ads plan, 20 Dec 2026).
+   Existing Native key preserved; 728/300 banner keys removed.
+   No popunder, social bar or smartlink on this site. */
 window.ADS_CONFIG = {
   slots: {
-    "page-top": "<script>atOptions={'key':'c8e393f535379c9951c62aec26344c98','format':'iframe','height':90,'width':728,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/c8e393f535379c9951c62aec26344c98/invoke.js\"></script>",
-    "page-bottom": "<script>atOptions={'key':'c55b44a4f03809a250d61da3aec609fc','format':'iframe','height':250,'width':300,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/c55b44a4f03809a250d61da3aec609fc/invoke.js\"></script>",
-    "in-content": "<script>atOptions={'key':'c55b44a4f03809a250d61da3aec609fc','format':'iframe','height':250,'width':300,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/c55b44a4f03809a250d61da3aec609fc/invoke.js\"></script>",
     "native": "<script async fetchpriority=\"high\" data-cfasync=\"false\" src=\"https://bauval.org/21/075359a3a6f18f3fbacd23f1e675d827/invoke.js\"></script><div id=\"container-075359a3a6f18f3fbacd23f1e675d827\"></div>"
   }
 };

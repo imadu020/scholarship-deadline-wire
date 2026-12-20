@@ -593,26 +593,24 @@ gtag('config', 'G-L6PQERF03J');
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{BASE}{path}">
-<meta property="og:image" content="{BASE}/assets/og.png">
+<meta property="og:image" content="{BASE}/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Scholarship Deadline Wire">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{desc}">
-<meta name="twitter:image" content="{BASE}/assets/og.png">
+<meta name="twitter:image" content="{BASE}/og-image.png">
 <meta name="theme-color" content="{ACCENT}">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/style.css?v=rounded18b">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261220">
 {_crumb_schema(path, title) if not noindex else ""}{extra}</head>
 """
 
@@ -620,9 +618,10 @@ def header(current):
     links = "".join(
         f'<a href="{u}"{" aria-current=\"page\"" if u == current else ""}>{t}</a>' for u, t in NAV)
     return f"""<body>
+<a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap header-in">
-    <a class="logo" href="/"><img class="logo-img" src="/logo.svg" alt="" width="34" height="34">Scholarship Deadline Wire</a>
+    <a class="logo" href="/"><img class="logo-img" src="/logo.svg" alt="Scholarship Deadline Wire logo" width="34" height="34">Scholarship Deadline Wire</a>
     <nav class="main-nav" aria-label="Main">{links}</nav>
   </div>
 </header>
@@ -739,16 +738,20 @@ CLOSING_BAND = """<section class="closing-band"><div class="wrap">
 </div></section>
 """
 
-def footer():
-    return '<div class="ad-slot" data-slot="native"></div>\n<div class="ad-slot" data-slot="page-bottom"></div>\n' + related_sites() + '<div class="ad-slot leader-slot" data-slot="page-top"></div>\n' + CLOSING_BAND + f"""<footer class="site-footer">
+NATIVE_SLOT = '<div class="ad-slot" data-slot="native"></div>\n'
+
+def footer(slot=True, ads=True):
+    # Exactly one Native slot per page (ChatGPT ads plan, 20 Dec 2026).
+    # Pages that place the slot near their content pass slot=False;
+    # privacy/404 pass ads=False too (ad-free: no slot, no ads.js).
+    return (NATIVE_SLOT if slot else '') + related_sites() + CLOSING_BAND + f"""<footer class="site-footer">
   <div class="wrap foot-in">
     <p><strong>Scholarship Deadline Wire</strong> — dated, verified scholarship deadlines and application playbooks for Pakistani and South Asian students, from the Wire desk. An independent publication, not a government or university website. Every post carries its checked-on date and its official source; always confirm on the official portal before you apply.</p>
     <p class="foot-links"><a href="/">Home</a> · <a href="/deadline-calendar/">Deadline Calendar</a> · <a href="/category/deadlines/">Deadlines</a> · <a href="/category/playbooks/">Playbooks</a> · <a href="/category/documents/">Documents</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/#all-our-websites">All our websites</a> · <a href="https://web.scholarpath.workers.dev" target="_blank" rel="noopener">ScholarPath</a></p>
     <p class="foot-note">Facts checked on {CHECKED_LONG}. Deadlines and rules change — the official portal named in each post is the final word.</p>
   </div>
 </footer>
-<script src="/assets/js/ads.js?v=20261216b7" defer></script>
-<script src="/assets/js/saved.js" defer></script>
+{('<script src="/assets/js/ads.js?v=20261220" defer></script>\n' if ads else '')}<script src="/assets/js/saved.js?v=20261220" defer></script>
 </body>
 </html>
 """
@@ -781,7 +784,9 @@ UPDATED_11DEC = {
  "gates-cambridge-december-round-8-december-2026-who-applies":
   "<strong>Update, 11 December 2026: the December round has closed.</strong> Courses with an 8 December 2026 funding deadline are shut; courses in the 6 January 2027 round are still open. Check your exact course in the Course Directory today.",
  "fully-funded-scholarships-landing-calendar-2027":
-  "<strong>Update, 11 December 2026:</strong> the Commonwealth Shared closing below (8 December) has passed. The next hard walls are Politecnico di Milano (15 December 2026), CSC via HEC (5 January 2027) and Stipendium Hungaricum (15 January 2027).",
+  "<strong>Update, 20 December 2026:</strong> Commonwealth Shared (8 December) and Politecnico di Milano (15 December) have both closed. The next hard walls are CSC via HEC (5 January 2027) and Stipendium Hungaricum (15 January 2027).",
+ "politecnico-di-milano-merit-scholarships-closing-15-december-2026":
+  "<strong>Update, 20 December 2026: this deadline has closed.</strong> The Politecnico di Milano merit scholarship form shut at 12:00 noon Italian time on 15 December 2026. The post below is kept as published for the record — the January deadlines still open are CSC via HEC (5 January 2027) and Stipendium Hungaricum (15 January 2027).",
  "cgpa-3-0-to-3-5-fully-funded-routes-still-open":
   "<strong>Update, 11 December 2026:</strong> Commonwealth Shared (mentioned below) closed on 8 December 2026. The January routes in this post — CSC via HEC and Stipendium Hungaricum — are still open.",
 }
@@ -789,7 +794,7 @@ UPDATED_11DEC = {
 def article_schema(p):
     data = {"@context": "https://schema.org", "@type": "Article", "image": BASE + "/assets/og.png", "inLanguage": "en",
             "headline": p["title"], "description": p["excerpt"],
-            "datePublished": p["date"], "dateModified": ("2026-12-11" if p["slug"] in UPDATED_11DEC else p["date"]),
+            "datePublished": p["date"], "dateModified": ("2026-12-20" if p["slug"] in ("politecnico-di-milano-merit-scholarships-closing-15-december-2026","fully-funded-scholarships-landing-calendar-2027") else "2026-12-11" if p["slug"] in UPDATED_11DEC else p["date"]),
             "mainEntityOfPage": BASE + f'/posts/{p["slug"]}/',
             "author": {"@type": "Organization", "name": "The Wire desk — Scholarship Deadline Wire"},
             "publisher": {"@type": "Organization", "name": "Scholarship Deadline Wire", "url": BASE + "/"}}
@@ -805,7 +810,7 @@ def save_button(p):
 
 def post_card(p):
     _verb = "Closed" if p["deadline"] and p["deadline"] < _date.today().isoformat() else "Closes"
-    dl = f'<span class="card-deadline">{_verb} {p["deadline_label"].split("— ")[-1].replace("closes ","")}</span>' if p["deadline"] else ""
+    dl = f'<span class="card-deadline" data-deadline="{p["deadline"]}">{_verb} {p["deadline_label"].split("— ")[-1].replace("closes ","")}</span>' if p["deadline"] else ""
     return (f'<div class="post-card">'
             f'<a class="post-card-link" href="/posts/{p["slug"]}/">'
             f'<span class="card-cat">{CATEGORIES[p["category"]]}</span>'
@@ -817,7 +822,7 @@ def post_card(p):
 def cards_grid(posts, with_ad=False):
     cards = [post_card(p) for p in posts]
     if with_ad and len(cards) > 3:
-        cards.insert(3, '<div class="ad-slot in-flow-slot" data-slot="in-content"></div>')
+        cards.insert(3, '<div class="ad-slot in-flow-slot" data-slot="native"></div>')
     return f'<div class="post-grid">{"".join(cards)}</div>'
 
 def blocks_html(p):
@@ -837,7 +842,7 @@ def blocks_html(p):
         elif kind == "sp":
             out.append(f'<div class="sp-box"><p>{val}</p></div>')
     if len(out) > 2:
-        out.insert(2, '<div class="ad-slot" data-slot="in-content"></div>')
+        out.insert(2, '<div class="ad-slot" data-slot="native"></div>')
     return "\n  ".join(out)
 
 def source_box(p):
@@ -904,7 +909,7 @@ def page_calendar():
             f'<td><span class="count-badge" data-countdown>…</span></td>'
             f'<td><a href="/posts/{p["slug"]}/">Read the post →</a></td></tr>')
     body = f"""{header("/deadline-calendar/")}
-<main>
+<main id="main">
 <section class="wrap page-head">
   <h1>Deadline calendar</h1>
   <p class="lede">Every closing date the Wire has verified against its official portal, in one table. Filter by month or by level; the countdown badges are computed in your browser from the closing dates in the posts — no fake timers, and a date only appears here if a full post on this Wire stands behind it. Checked on {CHECKED_LONG}.</p>
@@ -932,8 +937,9 @@ def page_calendar():
   <p class="muted" id="cal-empty" hidden>No deadlines match that filter — clear a filter to see the full board.</p>
   <p>Looking further ahead? The <a href="/posts/fully-funded-scholarships-landing-calendar-2027/">2027 landing calendar</a> lays out the whole season month by month, including the windows — like Türkiye Burslari, 10 January to 20 February — that recur each year and are confirmed on the official portal when each round is announced.</p>
 </section>
+<div class="wrap">{NATIVE_SLOT}</div>
 </main>
-{footer()}
+{footer(slot=False)}
 """
     extra = web_schema(title, desc, "/deadline-calendar/") + '<script src="/assets/js/calendar.js" defer></script>\n'
     return head(title, desc, "/deadline-calendar/", extra) + body
@@ -977,11 +983,11 @@ def page_home():
     title = "Scholarship Deadline Wire — Verified Scholarship Deadlines & Playbooks for Pakistani Students"
     desc = "Dated, verified scholarship deadlines and application playbooks for Pakistani and South Asian students — CSC, Commonwealth, Stipendium Hungaricum and more, each checked against its official portal."
     ticker = "".join(
-        f'<a class="ticker-item" href="/posts/{p["slug"]}/"><span class="ticker-date">{p["deadline_label"]}</span></a>'
+        f'<a class="ticker-item" data-deadline="{p["deadline"]}" href="/posts/{p["slug"]}/"><span class="ticker-date">{p["deadline_label"]}</span></a>'
         for p in TICKER)
-    cards = cards_grid(POSTS, with_ad=True)
+    cards = cards_grid(POSTS)
     body = f"""{header("/")}
-<main>
+<main id="main">
 <section class="hero">
   <div class="wrap">
     <p class="hero-kicker">From the Wire desk · every date checked against its official portal</p>
@@ -995,6 +1001,7 @@ def page_home():
     {ticker}
   </div>
 </section>
+<div class="wrap">{NATIVE_SLOT}</div>
 <section class="wrap search-box">
   <p class="eyebrow">Search</p>
   <h2>Search the Wire</h2>
@@ -1018,9 +1025,10 @@ def page_home():
     <div class="step"><span class="step-n">3</span><h3>You apply officially</h3><p>We never file applications and never charge for anything. The Wire tells you when and what; the application itself happens on the official portal — and ScholarPath's tools help you prepare it.</p></div>
   </div>
 </div></section>
+<section class="wrap" style="padding:8px 20px 28px"><h2>New guide</h2><p><a href="/open-now/"><strong>Scholarships open now</strong></a> — dated list of verified closings for Pakistani students.</p></section>
 </main>
 {directory_section()}
-{footer()}
+{footer(slot=False)}
 """
     extra = blog_schema() + website_schema() + faq_schema() + '<script src="/assets/js/search.js" defer></script>\n'
     return head(title, desc, "/", extra) + body
@@ -1034,7 +1042,7 @@ def page_post(p):
         _rel = _rel + [q for q in POSTS if q["slug"] != p["slug"] and q not in _rel][:3 - len(_rel)]
     others = cards_grid(_rel)
     body = f"""{header(f'/category/{p["category"]}/')}
-<main>
+<main id="main">
 <article class="wrap article">
   <p class="crumb"><a href="/">Home</a> / <a href="/category/{p['category']}/">{CATEGORIES[p['category']]}</a></p>
   <h1>{p["title"]}</h1>
@@ -1050,14 +1058,14 @@ def page_post(p):
   {others}
 </section>
 </main>
-{footer()}
+{footer(slot=False)}
 """
     return head(title, desc, f'/posts/{p["slug"]}/', article_schema(p)) + body
 
 def page_category(slug):
     name = CATEGORIES[slug]
     posts = [p for p in POSTS if p["category"] == slug]
-    cards = cards_grid(posts, with_ad=True)
+    cards = cards_grid(posts)
     intros = {
         "deadlines": "Confirmed closing dates, each checked against its official portal and printed with its checked-on date. When a date moves, the move is the news.",
         "playbooks": "The working methods behind successful applications — how routes, letters and calendars actually fit together, from the Wire desk.",
@@ -1067,16 +1075,17 @@ def page_category(slug):
     desc = intros[slug]
     if len(desc) > 160: desc = desc[:157] + "..."
     body = f"""{header(f"/category/{slug}/")}
-<main>
+<main id="main">
 <section class="wrap page-head">
   <h1>{name}</h1>
   <p class="lede">{intros[slug]}</p>
 </section>
 <section class="wrap">
   {cards}
+  {NATIVE_SLOT}
 </section>
 </main>
-{footer()}
+{footer(slot=False)}
 """
     return head(title, desc, f"/category/{slug}/", web_schema(title, desc, f"/category/{slug}/")) + body
 
@@ -1084,7 +1093,7 @@ def page_saved():
     title = "Saved articles — Scholarship Deadline Wire"
     desc = "Articles you saved on this device, kept in your browser only — no account, no sign-up."
     body = f"""{header("/saved/")}
-<main>
+<main id="main">
 <section class="wrap page-head">
   <h1>Saved articles</h1>
   <p class="lede">Articles you save are kept on this device only, in your browser — no account and nothing is sent anywhere. They stay here until you remove them or clear your browser data.</p>
@@ -1102,7 +1111,7 @@ def page_about():
     title = "About — Scholarship Deadline Wire"
     desc = "Scholarship Deadline Wire is an independent blog from the Wire desk: dated, verified scholarship deadlines and playbooks for Pakistani and South Asian students."
     body = f"""{header("/about/")}
-<main>
+<main id="main">
 <section class="wrap page-head">
   <h1>About the Wire</h1>
 </section>
@@ -1128,7 +1137,7 @@ def page_privacy():
     title = "Privacy — Scholarship Deadline Wire"
     desc = "Scholarship Deadline Wire collects no personal data: no accounts, no applications, and the search runs entirely in your browser."
     body = f"""{header("/privacy/")}
-<main>
+<main id="main">
 <section class="wrap page-head">
   <h1>Privacy</h1>
 </section>
@@ -1146,7 +1155,7 @@ def page_privacy():
   <p>When you follow a link to an official portal — HEC, campuschina.org, a programme's own site — that site's privacy policy applies, and its application form will ask for your details, as official forms do. Always check the address bar against the source box in the post you came from.</p>
 </section>
 </main>
-{footer()}
+{footer(slot=False, ads=False)}
 """
     return head(title, desc, "/privacy/", web_schema(title, desc, "/privacy/")) + body
 
@@ -1154,13 +1163,13 @@ def page_404():
     title = "Page not found — Scholarship Deadline Wire"
     desc = "That page does not exist. Start again from the latest deadlines on the Scholarship Deadline Wire home page."
     body = f"""{header("")}
-<main>
+<main id="main">
 <section class="wrap page-head">
   <h1>That story has moved</h1>
   <p class="lede">The page you asked for does not exist. Start from the <a href="/">latest posts and the deadline ticker</a>, or browse <a href="/category/deadlines/">Deadlines</a>, <a href="/category/playbooks/">Playbooks</a> and <a href="/category/documents/">Documents</a>.</p>
 </section>
 </main>
-{footer()}
+{footer(slot=False, ads=False)}
 """
     return head(title, desc, "/404.html", noindex=True) + body
 
@@ -1434,6 +1443,19 @@ MANIFEST = json.dumps({
     ],
 }, indent=1)
 
+CSS += """
+/* Rounded human type (18 Dec 2026): Nunito ExtraBold headings and logo,
+   plain Source Sans 3 body, sentence-case eyebrows, no coloured headline word. */
+body{font-family:"Source Sans 3","Noto Nastaliq Urdu",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+h1,h2,h3,h4,.logo,.brand,.foot-brand{font-family:"Nunito","Source Sans 3",system-ui,sans-serif;font-weight:800;letter-spacing:-.01em;line-height:1.12}
+.eyebrow,.kicker,.hero-kicker,.show-eyebrow{font-family:"Nunito","Source Sans 3",sans-serif;font-weight:700;letter-spacing:0;text-transform:none;font-style:normal}
+h1>span,h2>span,h1 em,h1 .hl,h2 .hl,h1 .mint-word,.logo-accent{color:inherit!important;background:none!important;-webkit-text-fill-color:currentColor!important;font-style:normal}
+.btn,button{letter-spacing:0}
+.skip-link{position:absolute;left:-9999px;top:0;background:#fff;color:#111;padding:10px 16px;z-index:50;font-weight:700}
+.skip-link:focus{left:8px;top:8px}
+.ad-slot:empty{margin:0}
+"""
+
 # ---------------------------------------------------------------- main
 def write(path, content):
     full = os.path.join(ROOT, path)
@@ -1456,16 +1478,15 @@ def main():
     emit("about/index.html", page_about(), "/about/")
     emit("privacy/index.html", page_privacy(), "/privacy/")
     write("404.html", page_404())
-    write("assets/css/style.css?v=rounded18b", CSS)
+    write("assets/css/style.css", CSS)
     write("assets/js/search.js", SEARCH_JS)
     write("assets/js/calendar.js", CALENDAR_JS)
     index = [{"slug": p["slug"], "title": p["title"], "excerpt": p["excerpt"],
               "tags": p["tags"], "category": CATEGORIES[p["category"]]} for p in POSTS]
     write("assets/js/search-index.json", json.dumps(index, indent=1))
     write("favicon.svg", FAVICON)
-    write("logo.svg", FAVICON)
-    write("manifest.webmanifest", MANIFEST)
-    items = "".join(f'  <url><loc>{BASE}{u}</loc><lastmod>2026-12-11</lastmod></url>\n' for u in urls if u != "/saved/")
+    items = "".join(f'  <url><loc>{BASE}{u}</loc><lastmod>2026-12-20</lastmod></url>\n' for u in urls if u != "/saved/")
+    items += f'  <url><loc>{BASE}/open-now/</loc><lastmod>2026-12-20</lastmod></url>\n'
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + items + "</urlset>\n")
     write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")
     write(INDEXNOW_KEY + ".txt", INDEXNOW_KEY)

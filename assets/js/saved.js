@@ -101,3 +101,31 @@
     document.addEventListener("DOMContentLoaded", init);
   } else { init(); }
 })();
+
+/* Deadline expiry guard (20 Dec 2026): the ticker is date-filtered at build
+   time, but static HTML ages between rebuilds — a past deadline must never
+   sit under "Nearest closings". On the visitor's own date, drop past ticker
+   items (hide the ticker if none remain) and flip card verbs to Closed. */
+(function () {
+  function today() {
+    var n = new Date();
+    return n.getFullYear() + "-" + String(n.getMonth() + 1).padStart(2, "0") +
+           "-" + String(n.getDate()).padStart(2, "0");
+  }
+  function expire() {
+    var t = today();
+    document.querySelectorAll(".ticker-item[data-deadline]").forEach(function (el) {
+      if (el.getAttribute("data-deadline") < t) el.remove();
+    });
+    var ticker = document.querySelector(".ticker");
+    if (ticker && !ticker.querySelector(".ticker-item")) ticker.remove();
+    document.querySelectorAll(".card-deadline[data-deadline]").forEach(function (el) {
+      if (el.getAttribute("data-deadline") < t) {
+        el.textContent = el.textContent.replace(/^Closes\b/, "Closed");
+      }
+    });
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", expire);
+  } else { expire(); }
+})();

@@ -208,12 +208,14 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--rb-soft);border-
 .card-cat{text-transform:none;letter-spacing:0;font-size:.88rem}
 .search-label input{border:2px solid var(--rb-ink);border-radius:8px}
 
+
 /* batch7a polish: on-white contrast for former on-deep text */
 .hero .kicker,.hero-band .kicker,.hero .hero-kicker{color:var(--rb-brand)}
 .hero-band .free-line,.hero-band .hero-free,.free-line strong{color:var(--rb-ink)}
 .hero-band .hero-free strong{color:var(--rb-brand)}
 .stat .lab,.proof-note,.hero-band .proof-note{color:#4a4238}
 @media (max-width:700px){.header-in{flex-direction:row;align-items:center}}
+
 
 /* Rounded human type (18 Dec 2026): Nunito ExtraBold headings and logo,
    plain Source Sans 3 body, sentence-case eyebrows, no coloured headline word. */
@@ -222,3 +224,6 @@ h1,h2,h3,h4,.logo,.brand,.foot-brand{font-family:"Nunito","Source Sans 3",system
 .eyebrow,.kicker,.hero-kicker,.show-eyebrow{font-family:"Nunito","Source Sans 3",sans-serif;font-weight:700;letter-spacing:0;text-transform:none;font-style:normal}
 h1>span,h2>span,h1 em,h1 .hl,h2 .hl,h1 .mint-word,.logo-accent{color:inherit!important;background:none!important;-webkit-text-fill-color:currentColor!important;font-style:normal}
 .btn,button{letter-spacing:0}
+.skip-link{position:absolute;left:-9999px;top:0;background:#fff;color:#111;padding:10px 16px;z-index:50;font-weight:700}
+.skip-link:focus{left:8px;top:8px}
+.ad-slot:empty{margin:0}
