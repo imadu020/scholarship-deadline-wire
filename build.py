@@ -1025,7 +1025,7 @@ def page_home():
     <div class="step"><span class="step-n">3</span><h3>You apply officially</h3><p>We never file applications and never charge for anything. The Wire tells you when and what; the application itself happens on the official portal — and ScholarPath's tools help you prepare it.</p></div>
   </div>
 </div></section>
-<section class="wrap" style="padding:8px 20px 28px"><h2>New guide</h2><p><a href="/open-now/"><strong>Scholarships open now</strong></a> — dated list of verified closings for Pakistani students.</p></section>
+<section class="wrap" style="padding:8px 20px 28px"><h2>New guides</h2><p><a href="/open-now/"><strong>Scholarships open now</strong></a> — dated list of verified closings for Pakistani students.</p><p><a href="/turkiye-burslari-2027/"><strong>Türkiye Burslari 2027</strong></a> — 10 January to 20 February window, with an age-and-marks eligibility checker.</p></section>
 </main>
 {directory_section()}
 {footer(slot=False)}
@@ -1061,6 +1061,94 @@ def page_post(p):
 {footer(slot=False)}
 """
     return head(title, desc, f'/posts/{p["slug"]}/', article_schema(p)) + body
+
+
+# --- 21 Dec 2026 slot: Turkiye Burslari 2027 guide + eligibility checker (mined Q4) ---
+TURKIYE_JS = """(function(){
+var lvl=document.getElementById('tb-level'),age=document.getElementById('tb-age'),marks=document.getElementById('tb-marks'),out=document.getElementById('tb-out'),copy=document.getElementById('tb-copy');
+if(!lvl||!out)return;
+var RULES={bachelor:{age:21,marks:70,label:"Bachelor's"},health:{age:21,marks:90,label:"Medicine / dentistry / pharmacy"},masters:{age:30,marks:75,label:"Master's"},phd:{age:35,marks:75,label:"PhD"}};
+function run(){
+ var r=RULES[lvl.value],a=parseFloat(age.value),m=parseFloat(marks.value);
+ if(isNaN(a)||isNaN(m)){out.textContent='Enter your age and marks percentage to see the verdict.';return;}
+ var ageOk=a<r.age, marksOk=m>=r.marks, lines=[];
+ lines.push(r.label+': age limit under '+r.age+' \u2014 you are '+a+' \u2014 '+(ageOk?'within limit':'OVER the limit')+'.');
+ lines.push('Minimum marks '+r.marks+'% \u2014 you have '+m+'% \u2014 '+(marksOk?'meets it':'below it')+'.');
+ lines.push(ageOk&&marksOk?'Verdict: you pass both published screens. Prepare documents now; apply on TBBS between 10 January and 20 February 2027 (standing calendar \u2014 confirm in the official 2027 call).':'Verdict: a published screen stops this level. No essay argues with a mechanical screen \u2014 check the January routes still open (CSC via HEC 5 Jan, Stipendium Hungaricum 15 Jan) or another level you qualify for.');
+ out.textContent=lines.join(' ');
+}
+[lvl,age,marks].forEach(function(el){el.addEventListener('input',run);el.addEventListener('change',run);});
+if(copy)copy.addEventListener('click',function(){if(navigator.clipboard)navigator.clipboard.writeText(out.textContent);copy.textContent='Copied';});
+run();
+})();"""
+
+def page_turkiye():
+    title = "Türkiye Burslari 2027: dates, age limits and marks — eligibility checker"
+    desc = "Türkiye Burslari 2027 window 10 January to 20 February (standing calendar): check your age and marks against the published limits for bachelor's, master's, PhD and health sciences."
+    faqs = [
+      ("When does Türkiye Burslari 2027 open and close?",
+       "Türkiye Scholarships runs one application window a year on its TBBS system, 10 January to 20 February on the programme's standing calendar — so the 2027 round is expected 10 January to 20 February 2027. The formal 2027 call had not been published when this page was checked on 21 December 2026; confirm the final dates on turkiyeburslari.gov.tr when the call lands."),
+      ("What marks do I need for Türkiye Burslari?",
+       "Published minimum academic achievement: 70% for associate and bachelor's applicants, 75% for master's and PhD applicants, and 90% for health sciences (medicine, dentistry and pharmacy)."),
+      ("What is the age limit for Türkiye Burslari?",
+       "Under 21 for associate and bachelor's programmes, under 30 for master's, and under 35 for PhD programmes, on the programme's published criteria."),
+      ("Can Pakistani students apply for Türkiye Burslari?",
+       "Yes. Citizens of countries other than Türkiye can apply; Turkish citizens and people who have lost Turkish citizenship cannot. There is no HEC nomination half for this programme — the application is made directly on the TBBS system, unlike CSC via HEC or Stipendium Hungaricum."),
+      ("Does the Wire charge or file my Türkiye Burslari application?",
+       "No. The Wire publishes verified deadlines and checklists only. Apply yourself, free, on the official TBBS system; anyone charging to file it is selling you a free form."),
+    ]
+    faq_ld = json.dumps({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+        {"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in faqs]})
+    faq_items = "".join(f'<div class="faq-item"><h3>{q}</h3><p>{a}</p></div>' for q,a in faqs)
+    body = f"""{header("/turkiye-burslari-2027/")}
+<main id="main">
+<section class="wrap article">
+  <p class="crumb"><a href="/">Home</a> / <a href="/open-now/">Open now</a></p>
+  <h1>Türkiye Burslari 2027: dates, age limits and marks</h1>
+  <p class="checked-line">Checked on 21 December 2026 · Source: Türkiye Scholarships (turkiyeburslari.gov.tr) published criteria and standing calendar</p>
+  <div class="official-box"><p><strong>Answer in 10 seconds:</strong> the window is <strong>10 January to 20 February 2027</strong> on the programme's standing annual calendar (formal 2027 call not yet published at check date — confirm on the official site). Screens: <strong>under 21 + 70%</strong> bachelor's, <strong>under 30 + 75%</strong> master's, <strong>under 35 + 75%</strong> PhD, <strong>90%</strong> for medicine, dentistry and pharmacy. No HEC half — you apply directly on TBBS.</p></div>
+  <h2>Check yourself against the published screens</h2>
+  <div class="cal-controls">
+    <label>Level
+      <select id="tb-level">
+        <option value="bachelor">Bachelor's</option>
+        <option value="health">Medicine / dentistry / pharmacy</option>
+        <option value="masters">Master's</option>
+        <option value="phd">PhD</option>
+      </select></label>
+    <label>Your age (years)
+      <input id="tb-age" type="number" min="10" max="80" value="19"></label>
+    <label>Your marks (%)
+      <input id="tb-marks" type="number" min="0" max="100" value="78"></label>
+  </div>
+  <p id="tb-out" aria-live="polite"></p>
+  <p><button class="save-btn" type="button" id="tb-copy">Copy verdict</button></p>
+  <p class="muted">Free · no sign-up · the checker runs on your device and sends nothing anywhere. It tests only the two published screens — programme-specific requirements in the 2027 call are the final word.</p>
+  {NATIVE_SLOT}
+  <h2>The limits in one table</h2>
+  <div class="tbl-wrap"><table class="data-table"><thead><tr><th>Level</th><th>Age limit</th><th>Minimum marks</th><th>Window</th></tr></thead><tbody>
+  <tr><td>Associate / bachelor's</td><td>Under 21</td><td>70%</td><td>10 Jan – 20 Feb 2027 (standing calendar)</td></tr>
+  <tr><td>Medicine, dentistry, pharmacy</td><td>Under 21</td><td>90%</td><td>10 Jan – 20 Feb 2027 (standing calendar)</td></tr>
+  <tr><td>Master's</td><td>Under 30</td><td>75%</td><td>10 Jan – 20 Feb 2027 (standing calendar)</td></tr>
+  <tr><td>PhD</td><td>Under 35</td><td>75%</td><td>10 Jan – 20 Feb 2027 (standing calendar)</td></tr>
+  </tbody></table></div>
+  <h2>What December is for</h2>
+  <p>The window is short and the screens are mechanical, so December — not February — is when this application is won or lost. Check your date of birth against the age limit for your level and your percentage against the marks floor today. Then gather transcripts and identity documents once, in one folder, so the January form is data entry rather than archaeology. If a screen stops you, spend January on routes that are still open and genuinely yours: <a href="/posts/csc-via-hec-closing-5-january-2027-last-week-checklist/">CSC via HEC closes 5 January 2027</a> (both portals) and <a href="/posts/stipendium-hungaricum-15-january-2027-hec-route-vs-direct-route/">Stipendium Hungaricum closes 15 January 2027</a> through HEC. The full dated board is on the <a href="/open-now/">open-now page</a>, and the age limits across every programme this Wire tracks are compared in <a href="/posts/scholarship-age-limits-by-programme-one-table/">one table</a>.</p>
+  <h2>Honest limits of this page</h2>
+  <ul class="notes">
+    <li>The 10 January – 20 February window is the programme's <strong>standing annual calendar</strong>; the formal 2027 call, with final dates and stipend rates, had not been published when checked on 21 December 2026. This page will be updated when it lands — until then, treat the window as expected, not announced.</li>
+    <li>Passing the age and marks screens is not selection. It only means a human will read your file.</li>
+    <li>The Wire never files applications and never charges. Apply free on the official TBBS system.</li>
+  </ul>
+  <p lang="ur" dir="rtl" style="font-family:'Noto Nastaliq Urdu',serif;line-height:2.2">خلاصہ: ترکیہ برسلاڑی 2027 کی درخواست عام طور پر 10 جنوری سے 20 فروری تک TBBS پر جمع ہوتی ہے۔ بیچلرز کے لیے عمر 21 سال سے کم اور نمبر کم از کم 70 فیصد، ماسٹرز کے لیے عمر 30 سال سے کم اور 75 فیصد، پی ایچ ڈی کے لیے عمر 35 سال سے کم اور 75 فیصد، جبکہ طب، دندان سازی اور فارمیسی کے لیے 90 فیصد درکار ہیں۔ حتمی تاریخیں سرکاری اعلان میں تصدیق کریں۔</p>
+  <h2>Questions students actually ask</h2>
+  <div class="faq-list">{faq_items}</div>
+</section>
+</main>
+{footer(slot=False)}
+"""
+    extra = web_schema(title, desc, "/turkiye-burslari-2027/") + f'<script type="application/ld+json">{faq_ld}</script>\n<script>{TURKIYE_JS}</script>\n'
+    return head(title, desc, "/turkiye-burslari-2027/", extra) + body
 
 def page_category(slug):
     name = CATEGORIES[slug]
@@ -1474,6 +1562,7 @@ def main():
         emit(f'posts/{p["slug"]}/index.html', page_post(p), f'/posts/{p["slug"]}/')
     for slug in CATEGORIES:
         emit(f"category/{slug}/index.html", page_category(slug), f"/category/{slug}/")
+    emit("turkiye-burslari-2027/index.html", page_turkiye(), "/turkiye-burslari-2027/")
     emit("saved/index.html", page_saved(), "/saved/")
     emit("about/index.html", page_about(), "/about/")
     emit("privacy/index.html", page_privacy(), "/privacy/")
@@ -1485,8 +1574,8 @@ def main():
               "tags": p["tags"], "category": CATEGORIES[p["category"]]} for p in POSTS]
     write("assets/js/search-index.json", json.dumps(index, indent=1))
     write("favicon.svg", FAVICON)
-    items = "".join(f'  <url><loc>{BASE}{u}</loc><lastmod>2026-12-20</lastmod></url>\n' for u in urls if u != "/saved/")
-    items += f'  <url><loc>{BASE}/open-now/</loc><lastmod>2026-12-20</lastmod></url>\n'
+    items = "".join(f'  <url><loc>{BASE}{u}</loc><lastmod>2026-12-21</lastmod></url>\n' for u in urls if u != "/saved/")
+    items += f'  <url><loc>{BASE}/open-now/</loc><lastmod>2026-12-21</lastmod></url>\n'
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + items + "</urlset>\n")
     write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")
     write(INDEXNOW_KEY + ".txt", INDEXNOW_KEY)
