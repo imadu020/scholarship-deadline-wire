@@ -1064,7 +1064,7 @@ def page_post(p):
 
 
 # --- 21 Dec 2026 slot: Turkiye Burslari 2027 guide + eligibility checker (mined Q4) ---
-TURKIYE_JS = """(function(){
+TURKIYE_JS = """document.addEventListener("DOMContentLoaded",function(){
 var lvl=document.getElementById('tb-level'),age=document.getElementById('tb-age'),marks=document.getElementById('tb-marks'),out=document.getElementById('tb-out'),copy=document.getElementById('tb-copy');
 if(!lvl||!out)return;
 var RULES={bachelor:{age:21,marks:70,label:"Bachelor's"},health:{age:21,marks:90,label:"Medicine / dentistry / pharmacy"},masters:{age:30,marks:75,label:"Master's"},phd:{age:35,marks:75,label:"PhD"}};
@@ -1080,7 +1080,7 @@ function run(){
 [lvl,age,marks].forEach(function(el){el.addEventListener('input',run);el.addEventListener('change',run);});
 if(copy)copy.addEventListener('click',function(){if(navigator.clipboard)navigator.clipboard.writeText(out.textContent);copy.textContent='Copied';});
 run();
-})();"""
+});"""
 
 def page_turkiye():
     title = "Türkiye Burslari 2027: dates, age limits and marks — eligibility checker"
